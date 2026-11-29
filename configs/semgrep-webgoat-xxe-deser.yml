@@ -1,0 +1,86 @@
+# Custom Semgrep rules supplementing official p/java, p/owasp-top-ten, and p/security-audit
+# Target: OWASP WebGoat v2025.3 (Variant 3: Serialization & XXE Audit)
+rules:
+  - id: webgoat-xmlinputfactory-xxe-no-dtd-disable
+    patterns:
+      - pattern: XMLInputFactory.newInstance()
+      - pattern-not-inside: |
+          $RET $METHOD(...) {
+            ...
+            $XIF.setProperty(XMLInputFactory.SUPPORT_DTD, false);
+            $XIF.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
+            ...
+          }
+    message: >-
+      XMLInputFactory created without unconditionally disabling DTD processing
+      (XMLInputFactory.SUPPORT_DTD=false) and external entities
+      (IS_SUPPORTING_EXTERNAL_ENTITIES=false), enabling XXE (CWE-611).
+    languages: [java]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-611: Improper Restriction of XML External Entity Reference"
+      owasp: "A05:2021 - Security Misconfiguration"
+
+  - id: webgoat-objectinputstream-no-filter
+    patterns:
+      - pattern: new ObjectInputStream(...)
+      - pattern-not-inside: |
+          try (ObjectInputStream $OIS = new ObjectInputStream(...)) {
+            $OIS.setObjectInputFilter(...);
+            ...
+          }
+    message: >-
+      ObjectInputStream instantiated without configuring an ObjectInputFilter (JEP 290)
+      allowlist prior to readObject(), enabling insecure Java deserialization (CWE-502).
+    languages: [java]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+      owasp: "A08:2021 - Software and Data Integrity Failures"
+
+  - id: webgoat-xstream-unrestricted-fromxml
+    patterns:
+      - pattern: new XStream()
+      - pattern-not-inside: |
+          $RET $METHOD(...) {
+            ...
+            $XS.addPermission(NoTypePermission.NONE);
+            ...
+          }
+    message: >-
+      XStream instantiated without NoTypePermission.NONE and an explicit allowTypes()
+      allowlist, enabling arbitrary type instantiation and RCE via XML deserialization
+      (CWE-502, CVE-2013-7285).
+    languages: [java]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+      owasp: "A08:2021 - Software and Data Integrity Failures"
+
+  - id: webgoat-readobject-runtime-exec
+    patterns:
+      - pattern-inside: |
+          private void readObject(ObjectInputStream $STREAM) throws $EX {
+            ...
+          }
+      - pattern: Runtime.getRuntime().exec(...)
+    message: >-
+      Dangerous deserialization gadget: Runtime.getRuntime().exec() invoked directly inside
+      custom readObject() hook (CWE-502, CWE-78).
+    languages: [java]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command"
+      owasp: "A08:2021 - Software and Data Integrity Failures"
+
+  - id: webgoat-stacktrace-disclosure-response
+    patterns:
+      - pattern: ExceptionUtils.getStackTrace($E)
+    message: >-
+      Full exception stack trace formatted via ExceptionUtils.getStackTrace() and returned
+      in HTTP response body, leaking internal paths and parser details (CWE-209).
+    languages: [java]
+    severity: WARNING
+    metadata:
+      cwe: "CWE-209: Generation of Error Message Containing Sensitive Information"
+      owasp: "A05:2021 - Security Misconfiguration"

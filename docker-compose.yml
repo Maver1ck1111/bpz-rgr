@@ -1,0 +1,44 @@
+# Isolated Audit Environment for OWASP WebGoat v2025.3 (Variant 3: Serialization & XXE)
+# Network has internal: true (no default gateway, no route to external networks).
+
+services:
+  webgoat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: webgoat-audit-target
+    hostname: webgoat-target
+    environment:
+      - WEBGOAT_HOST=0.0.0.0
+      - WEBGOAT_PORT=8080
+      - WEBWOLF_HOST=0.0.0.0
+      - WEBWOLF_PORT=9090
+      - TZ=Europe/Kyiv
+    networks:
+      isolated_audit_net:
+        ipv4_address: 172.29.0.10
+    restart: "no"
+
+  audit-client:
+    image: python:3.12-slim
+    container_name: webgoat-audit-client
+    hostname: audit-client
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./poc:/audit/poc:ro
+      - ./evidence:/audit/evidence
+    networks:
+      isolated_audit_net:
+        ipv4_address: 172.29.0.20
+    depends_on:
+      - webgoat
+    restart: "no"
+
+networks:
+  isolated_audit_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.29.0.0/24
+          gateway: 172.29.0.1

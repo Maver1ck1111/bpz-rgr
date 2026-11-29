@@ -1,0 +1,34 @@
+title = "Gitleaks Secret Scanning Config for OWASP WebGoat Audit (Variant 3)"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "spring-keystore-default-password"
+description = "Hardcoded fallback password for Spring SSL keystore in properties"
+regex = '''server\.ssl\.key-store-password\s*=\s*\$\{[^:}]+:[^}\s]{3,}\}'''
+keywords = ["key-store-password"]
+
+[[rules]]
+id = "spring-oauth-fallback-secret"
+description = "Hardcoded fallback OAuth client secret in Spring properties"
+regex = '''client-secret\s*=\s*\$\{[^:}]+:[^}\s]{3,}\}'''
+keywords = ["client-secret"]
+
+[[rules]]
+id = "java-jwt-hardcoded-secret"
+description = "Hardcoded JWT signing secret in Java source"
+regex = '''(?i)(JWT_PASSWORD|SECRET_KEY|SIGNING_KEY)\s*=\s*"[^"]{4,}"'''
+keywords = ["JWT_PASSWORD", "SECRET_KEY", "SIGNING_KEY"]
+
+[allowlist]
+description = "Ignore scan outputs, PoC artifacts, test fixtures, and static vendor libraries"
+paths = [
+  '''^scans/''',
+  '''^evidence/''',
+  '''^poc/''',
+  '''^configs/''',
+  '''^src/test/''',
+  '''^src/it/''',
+  '''^target/''',
+]
