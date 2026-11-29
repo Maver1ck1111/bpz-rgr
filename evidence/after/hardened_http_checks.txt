@@ -1,0 +1,126 @@
+﻿=== 1. Actuator /actuator/env (baseline exposure) ===
+>>> GET http://172.29.0.10:8080/WebGoat/actuator/env
+<<< HTTP 200 
+<<< Content-Type: text/html;charset=UTF-8
+<<< Content-Language: en-US
+<<< Transfer-Encoding: chunked
+<<< Date: Sun, 29 Nov 2026 10:24:49 GMT
+<<< Connection: close
+<<< BODY: <!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Login Page</title>
+    <link rel="shortcut icon" href="/WebGoat/css/img/favicon.ico" type="image/x-icon"/>
+    <link rel="stylesheet" type="text/css" href="/WebGoat/css/main.css"/>
+    <link rel="stylesheet" type="text/css" href="/WebGoat/plugins/bootstrap/css/bootstrap.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/WebGoat/css/font-awesome.min.css"
+
+=== 2. Synthetic user registration ===
+>>> POST http://172.29.0.10:8080/WebGoat/register.mvc
+>>> Content-type: application/x-www-form-urlencoded
+>>> BODY: username=audituser01&password=AuditUser1&matchingPassword=AuditUser1&agree=agree
+<<< HTTP 200 
+<<< Content-Type: text/html;charset=UTF-8
+<<< Content-Language: en-US
+<<< Transfer-Encoding: chunked
+<<< Date: Sun, 29 Nov 2026 10:24:50 GMT
+<<< Connection: close
+<<< BODY: <!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Expires" CONTENT="-1"/>
+    <meta http-equiv="Pragma" CONTENT="no-cache"/>
+    <meta http-equiv="Cache-Control" CONTENT="no-cache"/>
+    <meta http-equiv="Cache-Control" CONTENT="no-store"/>
+
+    <!--  CSS -->
+    <link rel="shortcut icon" href="/WebGoat/css/img/favicon.ico" type="image/x-icon"/>
+
+    <link rel="stylesheet" type="text/css" href="/W
+
+=== 3. Legitimate JSON comment (/xxe/content-type) ===
+>>> POST http://172.29.0.10:8080/WebGoat/xxe/content-type
+>>> Content-type: application/json
+>>> BODY: {"text": "Baseline legitimate JSON comment"}
+<<< HTTP 200 
+<<< Content-Type: application/json
+<<< Transfer-Encoding: chunked
+<<< Date: Sun, 29 Nov 2026 10:24:50 GMT
+<<< Connection: close
+<<< BODY: {
+  "lessonCompleted" : false,
+  "feedback" : "You are posting JSON which does not work with a XXE",
+  "feedbackArgs" : null,
+  "output" : null,
+  "outputArgs" : null,
+  "assignment" : "ContentTypeAssignment",
+  "attemptWasMade" : true
+}
+
+=== 4. Malformed XML on /xxe/simple (CWE-209 stacktrace check) ===
+>>> POST http://172.29.0.10:8080/WebGoat/xxe/simple
+>>> Content-type: application/xml
+>>> BODY: not-valid-xml
+<<< HTTP 200 
+<<< Content-Type: application/json
+<<< Transfer-Encoding: chunked
+<<< Date: Sun, 29 Nov 2026 10:24:50 GMT
+<<< Connection: close
+<<< BODY: {
+  "lessonCompleted" : false,
+  "feedback" : "Sorry the solution is not correct, please try again.",
+  "feedbackArgs" : null,
+  "output" : "Invalid or disallowed XML document",
+  "outputArgs" : null,
+  "assignment" : "SimpleXXE",
+  "attemptWasMade" : true
+}
+
+=== 5. Content-Type XML handling on /xxe/content-type ===
+>>> POST http://172.29.0.10:8080/WebGoat/xxe/content-type
+>>> Content-type: application/xml
+>>> BODY: <comment><text>Baseline XML test</text></comment>
+<<< HTTP 200 
+<<< Content-Type: application/json
+<<< Transfer-Encoding: chunked
+<<< Date: Sun, 29 Nov 2026 10:24:50 GMT
+<<< Connection: close
+<<< BODY: {
+  "lessonCompleted" : false,
+  "feedback" : "You are posting XML but there is no XXE attack performed",
+  "feedbackArgs" : null,
+  "output" : "Unsupported Content-Type: only application\\/json is accepted",
+  "outputArgs" : null,
+  "assignment" : "ContentTypeAssignment",
+  "attemptWasMade" : true
+}
+
+=== 6. Legitimate Contact XML on /VulnerableComponents/attack1 ===
+>>> POST http://172.29.0.10:8080/WebGoat/VulnerableComponents/attack1
+>>> Content-type: application/x-www-form-urlencoded
+>>> BODY: payload=%3Ccontact%3E%3Cid%3E1%3C%2Fid%3E%3CfirstName%3EAlice%3C%2FfirstName%3E%3ClastName%3ETest%3C%2FlastName%3E%3Cemail%3Ealice%40example.local%3C%2Femail%3E%3C%2Fcontact%3E
+<<< HTTP 200 
+<<< Content-Type: application/json
+<<< Transfer-Encoding: chunked
+<<< Date: Sun, 29 Nov 2026 10:24:50 GMT
+<<< Connection: close
+<<< BODY: {
+  "lessonCompleted" : false,
+  "feedback" : "You created contact ContactImpl(id=1, firstName=Alice, lastName=Test, email=alice@example.local).  This means you did not exploit the remote code execution.",
+  "feedbackArgs" : null,
+  "output" : null,
+  "outputArgs" : null,
+  "assignment" : "VulnerableComponentsLesson",
+  "attemptWasMade" : true
+}
+
+=== 7. POST method accepted on /xxe/sampledtd ===
+>>> POST http://172.29.0.10:8080/WebGoat/xxe/sampledtd
+<<< HTTP 405 
+<<< BODY: {
+  "timestamp" : "2026-11-29T10:24:50.617+00:00",
+  "status" : 405,
+  "error" : "Method Not Allowed",
+  "path" : "/WebGoat/xxe/sampledtd"
+}
+

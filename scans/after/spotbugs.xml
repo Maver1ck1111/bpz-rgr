@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.9.3" sequence="0" timestamp="1795947664421" analysisTimestamp="1795947691700" release="">
+  <Project projectName="">
+    <Jar>C:\Users\test\.gemini\antigravity\scratch\bpz-rgr-webgoat\target\classes\org\owasp\webgoat\lessons\xxe</Jar>
+    <Jar>C:\Users\test\.gemini\antigravity\scratch\bpz-rgr-webgoat\target\classes\org\owasp\webgoat\lessons\deserialization</Jar>
+    <Jar>C:\Users\test\.gemini\antigravity\scratch\bpz-rgr-webgoat\target\classes\org\owasp\webgoat\lessons\vulnerablecomponents</Jar>
+    <Jar>C:\Users\test\.gemini\antigravity\scratch\bpz-rgr-webgoat\target\classes\org\dummy\insecure\framework</Jar>
+  </Project>
+  <BugInstance type="OBJECT_DESERIALIZATION" priority="1" rank="10" abbrev="SECOBDES" category="SECURITY" instanceHash="3b8d6680c4463a6349ccf85f4136aa4e" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="502">
+    <ShortMessage>Object deserialization is used in {1}</ShortMessage>
+    <LongMessage>Object deserialization is used in org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask.completed(String)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" start="31" end="75" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java">
+        <Message>At InsecureDeserializationTask.java:[lines 31-75]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" name="completed" signature="(Ljava/lang/String;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" start="46" end="75" startBytecode="0" endBytecode="797" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java"/>
+      <Message>In method org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask.completed(String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" primary="true" start="52" end="52" startBytecode="53" endBytecode="53" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java">
+      <Message>At InsecureDeserializationTask.java:[line 52]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="68ef52556980b83f8417ba8086e20d2f" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" start="31" end="75" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java">
+        <Message>At InsecureDeserializationTask.java:[lines 31-75]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" name="completed" signature="(Ljava/lang/String;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" start="46" end="75" startBytecode="0" endBytecode="797" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java"/>
+      <Message>In method org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask.completed(String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" start="46" end="75" startBytecode="0" endBytecode="797" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java" synthetic="true">
+      <Message>At InsecureDeserializationTask.java:[lines 46-75]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="OBJECT_DESERIALIZATION" priority="1" rank="10" abbrev="SECOBDES" category="SECURITY" instanceHash="2e2f7d529273a2d85833e4dd35a6620e" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="502">
+    <ShortMessage>Object deserialization is used in {1}</ShortMessage>
+    <LongMessage>Object deserialization is used in org.owasp.webgoat.lessons.deserialization.SerializationHelper.fromString(String)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.deserialization.SerializationHelper" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.SerializationHelper" start="17" end="58" sourcefile="SerializationHelper.java" sourcepath="org/owasp/webgoat/lessons/deserialization/SerializationHelper.java">
+        <Message>At SerializationHelper.java:[lines 17-58]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.deserialization.SerializationHelper</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.deserialization.SerializationHelper" name="fromString" signature="(Ljava/lang/String;)Ljava/lang/Object;" isStatic="true" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.SerializationHelper" start="26" end="27" startBytecode="0" endBytecode="211" sourcefile="SerializationHelper.java" sourcepath="org/owasp/webgoat/lessons/deserialization/SerializationHelper.java"/>
+      <Message>In method org.owasp.webgoat.lessons.deserialization.SerializationHelper.fromString(String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.deserialization.SerializationHelper" primary="true" start="29" end="29" startBytecode="32" endBytecode="32" sourcefile="SerializationHelper.java" sourcepath="org/owasp/webgoat/lessons/deserialization/SerializationHelper.java">
+      <Message>At SerializationHelper.java:[line 29]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="1151ef8d2e31a9999e542fbd87c64248" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" start="22" end="60" sourcefile="VulnerableComponentsLesson.java" sourcepath="org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponentsLesson.java">
+        <Message>At VulnerableComponentsLesson.java:[lines 22-60]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" name="completed" signature="(Ljava/lang/String;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" start="30" end="60" startBytecode="0" endBytecode="385" sourcefile="VulnerableComponentsLesson.java" sourcepath="org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponentsLesson.java"/>
+      <Message>In method org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson.completed(String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" start="30" end="60" startBytecode="0" endBytecode="385" sourcefile="VulnerableComponentsLesson.java" sourcepath="org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponentsLesson.java" synthetic="true">
+      <Message>At VulnerableComponentsLesson.java:[lines 30-60]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="PATH_TRAVERSAL_IN" priority="2" rank="12" abbrev="SECPTI" category="SECURITY" instanceHash="6cb3a29ae8295cace930f60738c8f1d8" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="22">
+    <ShortMessage>Potential Path Traversal (file read)</ShortMessage>
+    <LongMessage>This API (java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V) reads a file whose location might be specified by user input</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="32" end="96" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java">
+        <Message>At BlindSendFileAssignment.java:[lines 32-96]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" name="createSecretFileWithRandomContents" signature="(Lorg/owasp/webgoat/container/users/WebGoatUser;)V" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="54" end="65" startBytecode="0" endBytecode="244" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment.createSecretFileWithRandomContents(WebGoatUser)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" primary="true" start="56" end="56" startBytecode="40" endBytecode="40" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java">
+      <Message>At BlindSendFileAssignment.java:[line 56]</Message>
+    </SourceLine>
+    <String value="java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V" role="Sink method">
+      <Message>Sink method java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V</Message>
+    </String>
+    <String value="0" role="Sink parameter">
+      <Message>Sink parameter 0</Message>
+    </String>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="569faf19c4d1972a569b05c738dfd707" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="32" end="96" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java">
+        <Message>At BlindSendFileAssignment.java:[lines 32-96]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" name="addComment" signature="(Ljava/lang/String;Lorg/owasp/webgoat/container/users/WebGoatUser;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="71" end="88" startBytecode="0" endBytecode="295" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment.addComment(String, WebGoatUser)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="71" end="88" startBytecode="0" endBytecode="295" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java" synthetic="true">
+      <Message>At BlindSendFileAssignment.java:[lines 71-88]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="ba8fd0a7b772ac25b4f74bcb45e199c0" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.CommentsEndpoint is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" start="23" end="31" sourcefile="CommentsEndpoint.java" sourcepath="org/owasp/webgoat/lessons/xxe/CommentsEndpoint.java">
+        <Message>At CommentsEndpoint.java:[lines 23-31]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.CommentsEndpoint</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" name="retrieveComments" signature="(Lorg/owasp/webgoat/container/users/WebGoatUser;)Ljava/util/Collection;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" start="31" end="31" startBytecode="0" endBytecode="60" sourcefile="CommentsEndpoint.java" sourcepath="org/owasp/webgoat/lessons/xxe/CommentsEndpoint.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.CommentsEndpoint.retrieveComments(WebGoatUser)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" start="31" end="31" startBytecode="0" endBytecode="60" sourcefile="CommentsEndpoint.java" sourcepath="org/owasp/webgoat/lessons/xxe/CommentsEndpoint.java" synthetic="true">
+      <Message>At CommentsEndpoint.java:[line 31]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="81ed6ff444f01aa3b157f958d81f4159" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.ContentTypeAssignment is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" start="29" end="66" sourcefile="ContentTypeAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/ContentTypeAssignment.java">
+        <Message>At ContentTypeAssignment.java:[lines 29-66]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.ContentTypeAssignment</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" name="createNewUser" signature="(Ljava/lang/String;Ljava/lang/String;Lorg/owasp/webgoat/container/users/WebGoatUser;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" start="46" end="55" startBytecode="0" endBytecode="202" sourcefile="ContentTypeAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/ContentTypeAssignment.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.ContentTypeAssignment.createNewUser(String, String, WebGoatUser)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" start="46" end="55" startBytecode="0" endBytecode="202" sourcefile="ContentTypeAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/ContentTypeAssignment.java" synthetic="true">
+      <Message>At ContentTypeAssignment.java:[lines 46-55]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="PATH_TRAVERSAL_IN" priority="2" rank="12" abbrev="SECPTI" category="SECURITY" instanceHash="38c3b75dc416c1c7f739d7a834cddc35" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="22">
+    <ShortMessage>Potential Path Traversal (file read)</ShortMessage>
+    <LongMessage>This API (java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V) reads a file whose location might be specified by user input</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.Ping" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="18" end="42" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java">
+        <Message>At Ping.java:[lines 18-42]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.Ping</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.Ping" name="logRequest" signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" isStatic="false" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="30" end="42" startBytecode="0" endBytecode="471" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.Ping.logRequest(String, String, String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" primary="true" start="34" end="34" startBytecode="88" endBytecode="88" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java">
+      <Message>At Ping.java:[line 34]</Message>
+    </SourceLine>
+    <String value="java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V" role="Sink method">
+      <Message>Sink method java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V</Message>
+    </String>
+    <String value="0" role="Sink parameter">
+      <Message>Sink parameter 0</Message>
+    </String>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="523e4392e6f63124aed149d0000846d2" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.Ping is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.Ping" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="18" end="42" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java">
+        <Message>At Ping.java:[lines 18-42]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.Ping</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.Ping" name="logRequest" signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" isStatic="false" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="30" end="42" startBytecode="0" endBytecode="471" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.Ping.logRequest(String, String, String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="30" end="42" startBytecode="0" endBytecode="471" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java" synthetic="true">
+      <Message>At Ping.java:[lines 30-42]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="e2d7b6e8cd2f7be95422b4e42ebd70bb" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.SimpleXXE is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="26" end="82" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java">
+        <Message>At SimpleXXE.java:[lines 26-82]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.SimpleXXE</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" name="createNewComment" signature="(Ljava/lang/String;Lorg/owasp/webgoat/container/users/WebGoatUser;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="53" end="64" startBytecode="0" endBytecode="226" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.SimpleXXE.createNewComment(String, WebGoatUser)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="53" end="64" startBytecode="0" endBytecode="226" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java" synthetic="true">
+      <Message>At SimpleXXE.java:[lines 53-64]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="af9d2c57858b70921aa842ddcb2588f8" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.SimpleXXE is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="26" end="82" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java">
+        <Message>At SimpleXXE.java:[lines 26-82]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.SimpleXXE</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" name="getSampleDTDFile" signature="()Ljava/lang/String;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="82" end="82" startBytecode="0" endBytecode="44" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.SimpleXXE.getSampleDTDFile()</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="82" end="82" startBytecode="0" endBytecode="44" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java" synthetic="true">
+      <Message>At SimpleXXE.java:[line 82]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugCategory category="SECURITY">
+    <Description>Security</Description>
+  </BugCategory>
+  <BugPattern type="SPRING_ENDPOINT" abbrev="SECSC" category="SECURITY">
+    <ShortDescription>Found Spring endpoint</ShortDescription>
+    <Details><![CDATA[
+            
+<p>This class is a Spring Controller. All methods annotated with <code>RequestMapping</code> (as well as its shortcut annotations <code>GetMapping</code>, <code>PostMapping</code>, <code>PutMapping</code>, <code>DeleteMapping</code>, and <code>PatchMapping</code>) are reachable remotely.
+This class should be analyzed to make sure that remotely exposed methods are safe to expose to potential attackers.</p>
+
+        ]]></Details>
+  </BugPattern>
+  <BugPattern type="PATH_TRAVERSAL_IN" abbrev="SECPTI" category="SECURITY" cweid="22">
+    <ShortDescription>Potential Path Traversal (file read)</ShortDescription>
+    <Details><![CDATA[
+            
+<p>A file is opened to read its content. The filename comes from an <b>input</b> parameter.
+If an unfiltered parameter is passed to this file API, files from an arbitrary filesystem location could be read.</p>
+<p>This rule identifies <b>potential</b> path traversal vulnerabilities. In many cases, the constructed file path cannot be controlled
+by the user. If that is the case, the reported instance is a false positive.</p>
+<br/>
+
+<p>
+    <b>Vulnerable Code:</b><br/>
+<pre>@GET
+@Path("/images/{image}")
+@Produces("images/*")
+public Response getImage(@javax.ws.rs.PathParam("image") String image) {
+    File file = new File("resources/images/", image); //Weak point
+
+    if (!file.exists()) {
+        return Response.status(Status.NOT_FOUND).build();
+    }
+
+    return Response.ok().entity(new FileInputStream(file)).build();
+}</pre>
+</p>
+<br/>
+
+<p>
+    <b>Solution:</b><br/>
+<pre>import org.apache.commons.io.FilenameUtils;
+
+@GET
+@Path("/images/{image}")
+@Produces("images/*")
+public Response getImage(@javax.ws.rs.PathParam("image") String image) {
+    File file = new File("resources/images/", FilenameUtils.getName(image)); //Fix
+
+    if (!file.exists()) {
+        return Response.status(Status.NOT_FOUND).build();
+    }
+
+    return Response.ok().entity(new FileInputStream(file)).build();
+}</pre>
+</p>
+<br/>
+<p>
+<b>References</b><br/>
+<a href="http://projects.webappsec.org/w/page/13246952/Path%20Traversal">WASC: Path Traversal</a><br/>
+<a href="https://www.owasp.org/index.php/Path_Traversal">OWASP: Path Traversal</a><br/>
+<a href="https://capec.mitre.org/data/definitions/126.html">CAPEC-126: Path Traversal</a><br/>
+<a href="https://cwe.mitre.org/data/definitions/22.html">CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')</a>
+</p>
+
+        ]]></Details>
+  </BugPattern>
+  <BugPattern type="OBJECT_DESERIALIZATION" abbrev="SECOBDES" category="SECURITY" cweid="502">
+    <ShortDescription>Object deserialization is used in {1}</ShortDescription>
+    <Details><![CDATA[
+            
+<p>
+    Object deserialization of untrusted data can lead to remote code execution, if there is a class in classpath that allows
+    the trigger of malicious operation.
+</p>
+<p>
+    Libraries developers tend to fix class that provided potential malicious trigger. There are still classes that are
+    known to trigger Denial of Service<sup>[1]</sup>.
+</p>
+<p>
+    Deserialization is a sensible operation that has a great history of vulnerabilities. The web application might
+    become vulnerable as soon as a new vulnerability is found in the Java Virtual Machine<sup>[2] [3]</sup>.
+</p>
+
+<p>
+<b>Code at risk:</b><br/>
+<pre>
+public UserData deserializeObject(InputStream receivedFile) throws IOException, ClassNotFoundException {
+
+    try (ObjectInputStream in = new ObjectInputStream(receivedFile)) {
+        return (UserData) in.readObject();
+    }
+}
+</pre>
+</p>
+
+<p>
+<b>Solutions:</b><br/>
+<p>
+Avoid deserializing object provided by remote users.
+</p>
+<br/>
+<p>
+<b>References</b><br/>
+<a href="https://cwe.mitre.org/data/definitions/502.html">CWE-502: Deserialization of Untrusted Data</a><br/>
+<a href="https://www.owasp.org/index.php/Deserialization_of_untrusted_data">Deserialization of untrusted data</a><br/>
+<a href="https://www.oracle.com/technetwork/java/seccodeguide-139067.html#8">Serialization and Deserialization </a><br/>
+<a href="https://github.com/frohoff/ysoserial">A tool for generating payloads that exploit unsafe Java object deserialization</a><br/>
+[1] <a href="https://gist.github.com/coekie/a27cc406fc9f3dc7a70d">Example of Denial of Service using the class <code>java.util.HashSet</code></a><br/>
+[2] <a href="https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2015-2590">OpenJDK: Deserialization issue in ObjectInputStream.readSerialData() (CVE-2015-2590)</a><br/>
+[3] <a href="https://www.rapid7.com/db/modules/exploit/multi/browser/java_calendar_deserialize">Rapid7: Sun Java Calendar Deserialization Privilege Escalation (CVE-2008-5353)</a>
+</p>
+
+        ]]></Details>
+  </BugPattern>
+  <BugCode abbrev="SECOBDES">
+    <Description>Object deserialization is used</Description>
+  </BugCode>
+  <BugCode abbrev="SECSC">
+    <Description>Spring Endpoint</Description>
+  </BugCode>
+  <BugCode abbrev="SECPTI">
+    <Description>Potential Path Traversal (file read)</Description>
+  </BugCode>
+  <Errors errors="0" missingClasses="23">
+    <MissingClass>accept</MissingClass>
+    <MissingClass>apply</MissingClass>
+    <MissingClass>com.fasterxml.jackson.databind.ObjectMapper</MissingClass>
+    <MissingClass>com.thoughtworks.xstream.XStream</MissingClass>
+    <MissingClass>com.thoughtworks.xstream.security.NoTypePermission</MissingClass>
+    <MissingClass>com.thoughtworks.xstream.security.TypePermission</MissingClass>
+    <MissingClass>jakarta.xml.bind.JAXBContext</MissingClass>
+    <MissingClass>jakarta.xml.bind.JAXBException</MissingClass>
+    <MissingClass>jakarta.xml.bind.Unmarshaller</MissingClass>
+    <MissingClass>makeConcatWithConstants</MissingClass>
+    <MissingClass>org.apache.commons.exec.OS</MissingClass>
+    <MissingClass>org.apache.commons.lang3.RandomStringUtils</MissingClass>
+    <MissingClass>org.apache.commons.lang3.StringUtils</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.assignments.AssignmentEndpoint</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.assignments.AttackResult</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.assignments.AttackResultBuilder</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.lessons.Category</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.lessons.Initializable</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.lessons.Lesson</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.users.WebGoatUser</MissingClass>
+    <MissingClass>org.slf4j.Logger</MissingClass>
+    <MissingClass>org.slf4j.LoggerFactory</MissingClass>
+    <MissingClass>org.springframework.http.MediaType</MissingClass>
+  </Errors>
+  <FindBugsSummary timestamp="Sun, 29 Nov 2026 12:21:04 +0200" total_classes="19" referenced_classes="132" total_bugs="12" total_size="400" num_packages="4" java_version="23.0.2" vm_version="23.0.2+7-58" cpu_seconds="11.98" clock_seconds="2.54" peak_mbytes="206.32" alloc_mbytes="1024.00" gc_seconds="0.02" priority_3="8" priority_2="2" priority_1="2">
+    <FileStats path="org/dummy/insecure/framework/VulnerableTaskHolder.java" bugCount="0" size="19"/>
+    <FileStats path="org/owasp/webgoat/lessons/deserialization/InsecureDeserialization.java" bugCount="0" size="7"/>
+    <FileStats path="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java" bugCount="2" size="32" bugHash="9c25e67d16b698ebfc5625dfee6d8b8a"/>
+    <FileStats path="org/owasp/webgoat/lessons/deserialization/SerializationHelper.java" bugCount="1" size="35" bugHash="72bc31d14c779e472cbe0dc32e240500"/>
+    <FileStats path="org/owasp/webgoat/lessons/vulnerablecomponents/Contact.java" bugCount="0" size="9"/>
+    <FileStats path="org/owasp/webgoat/lessons/vulnerablecomponents/ContactImpl.java" bugCount="0" size="23"/>
+    <FileStats path="org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponents.java" bugCount="0" size="7"/>
+    <FileStats path="org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponentsLesson.java" bugCount="1" size="32" bugHash="7bbee8731a995cc56bcda5a250bfbb60"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java" bugCount="2" size="42" bugHash="b23e2b9536701b2fa2695eaf35217086"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/Comment.java" bugCount="0" size="20"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/CommentsCache.java" bugCount="0" size="65"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/CommentsEndpoint.java" bugCount="1" size="6" bugHash="6b18e92b57fd99d49ced3162af46eda5"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/ContentTypeAssignment.java" bugCount="1" size="25" bugHash="fdad5d3624797e01e6271489b70f18b0"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/Ping.java" bugCount="2" size="20" bugHash="78478859d8c805205e755730cd3779d5"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/SimpleXXE.java" bugCount="2" size="34" bugHash="860e39ca10aa88a28ae4fade0c17c4d7"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/User.java" bugCount="0" size="17"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/XXE.java" bugCount="0" size="7"/>
+    <PackageStats package="org.dummy.insecure.framework" total_bugs="0" total_types="1" total_size="19">
+      <ClassStats class="org.dummy.insecure.framework.VulnerableTaskHolder" sourceFile="VulnerableTaskHolder.java" interface="false" size="19" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="org.owasp.webgoat.lessons.deserialization" total_bugs="3" total_types="3" total_size="74" priority_3="1" priority_1="2">
+      <ClassStats class="org.owasp.webgoat.lessons.deserialization.InsecureDeserialization" sourceFile="InsecureDeserialization.java" interface="false" size="7" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" sourceFile="InsecureDeserializationTask.java" interface="false" size="32" bugs="2" priority_3="1" priority_1="1"/>
+      <ClassStats class="org.owasp.webgoat.lessons.deserialization.SerializationHelper" sourceFile="SerializationHelper.java" interface="false" size="35" bugs="1" priority_1="1"/>
+    </PackageStats>
+    <PackageStats package="org.owasp.webgoat.lessons.vulnerablecomponents" total_bugs="1" total_types="4" total_size="71" priority_3="1">
+      <ClassStats class="org.owasp.webgoat.lessons.vulnerablecomponents.Contact" sourceFile="Contact.java" interface="true" size="9" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.vulnerablecomponents.ContactImpl" sourceFile="ContactImpl.java" interface="false" size="23" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponents" sourceFile="VulnerableComponents.java" interface="false" size="7" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" sourceFile="VulnerableComponentsLesson.java" interface="false" size="32" bugs="1" priority_3="1"/>
+    </PackageStats>
+    <PackageStats package="org.owasp.webgoat.lessons.xxe" total_bugs="8" total_types="11" total_size="236" priority_3="6" priority_2="2">
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" sourceFile="BlindSendFileAssignment.java" interface="false" size="42" bugs="2" priority_3="1" priority_2="1"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.Comment" sourceFile="Comment.java" interface="false" size="20" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.CommentsCache" sourceFile="CommentsCache.java" interface="false" size="51" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.CommentsCache$1" sourceFile="CommentsCache.java" interface="false" size="8" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.CommentsCache$Comments" sourceFile="CommentsCache.java" interface="false" size="6" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" sourceFile="CommentsEndpoint.java" interface="false" size="6" bugs="1" priority_3="1"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" sourceFile="ContentTypeAssignment.java" interface="false" size="25" bugs="1" priority_3="1"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.Ping" sourceFile="Ping.java" interface="false" size="20" bugs="2" priority_3="1" priority_2="1"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.SimpleXXE" sourceFile="SimpleXXE.java" interface="false" size="34" bugs="2" priority_3="2"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.User" sourceFile="User.java" interface="false" size="17" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.XXE" sourceFile="XXE.java" interface="false" size="7" bugs="0"/>
+    </PackageStats>
+    <FindBugsProfile>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="249" invocations="991" avgMicrosecondsPerInvocation="251" maxMicrosecondsPerInvocation="20752" standardDeviationMicrosecondsPerInvocation="783"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="189" invocations="997" avgMicrosecondsPerInvocation="190" maxMicrosecondsPerInvocation="2131" standardDeviationMicrosecondsPerInvocation="156"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="96" invocations="132" avgMicrosecondsPerInvocation="730" maxMicrosecondsPerInvocation="6620" standardDeviationMicrosecondsPerInvocation="1234"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="88" invocations="237" avgMicrosecondsPerInvocation="375" maxMicrosecondsPerInvocation="37036" standardDeviationMicrosecondsPerInvocation="2496"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="73" invocations="132" avgMicrosecondsPerInvocation="555" maxMicrosecondsPerInvocation="4637" standardDeviationMicrosecondsPerInvocation="867"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="60" invocations="421" avgMicrosecondsPerInvocation="143" maxMicrosecondsPerInvocation="3065" standardDeviationMicrosecondsPerInvocation="274"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.taintanalysis.TaintDataflowEngine" totalMilliseconds="51" invocations="83" avgMicrosecondsPerInvocation="618" maxMicrosecondsPerInvocation="23089" standardDeviationMicrosecondsPerInvocation="2603"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="50" invocations="91" avgMicrosecondsPerInvocation="557" maxMicrosecondsPerInvocation="38480" standardDeviationMicrosecondsPerInvocation="4012"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="37" invocations="132" avgMicrosecondsPerInvocation="285" maxMicrosecondsPerInvocation="8175" standardDeviationMicrosecondsPerInvocation="786"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindDeadLocalStores" totalMilliseconds="36" invocations="19" avgMicrosecondsPerInvocation="1905" maxMicrosecondsPerInvocation="31928" standardDeviationMicrosecondsPerInvocation="7080"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="35" invocations="91" avgMicrosecondsPerInvocation="392" maxMicrosecondsPerInvocation="18222" standardDeviationMicrosecondsPerInvocation="1925"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="29" invocations="87" avgMicrosecondsPerInvocation="340" maxMicrosecondsPerInvocation="5924" standardDeviationMicrosecondsPerInvocation="892"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="28" invocations="132" avgMicrosecondsPerInvocation="218" maxMicrosecondsPerInvocation="5870" standardDeviationMicrosecondsPerInvocation="594"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="28" invocations="132" avgMicrosecondsPerInvocation="212" maxMicrosecondsPerInvocation="11195" standardDeviationMicrosecondsPerInvocation="996"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="26" invocations="83" avgMicrosecondsPerInvocation="324" maxMicrosecondsPerInvocation="8715" standardDeviationMicrosecondsPerInvocation="1009"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="26" invocations="87" avgMicrosecondsPerInvocation="302" maxMicrosecondsPerInvocation="6955" standardDeviationMicrosecondsPerInvocation="879"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="24" invocations="902" avgMicrosecondsPerInvocation="27" maxMicrosecondsPerInvocation="793" standardDeviationMicrosecondsPerInvocation="56"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueRangeAnalysisFactory" totalMilliseconds="23" invocations="91" avgMicrosecondsPerInvocation="256" maxMicrosecondsPerInvocation="11890" standardDeviationMicrosecondsPerInvocation="1358"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="23" invocations="132" avgMicrosecondsPerInvocation="175" maxMicrosecondsPerInvocation="1722" standardDeviationMicrosecondsPerInvocation="317"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="21" invocations="19" avgMicrosecondsPerInvocation="1145" maxMicrosecondsPerInvocation="11256" standardDeviationMicrosecondsPerInvocation="2574"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CheckRelaxingNullnessAnnotation" totalMilliseconds="20" invocations="19" avgMicrosecondsPerInvocation="1065" maxMicrosecondsPerInvocation="15229" standardDeviationMicrosecondsPerInvocation="3360"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="18" invocations="83" avgMicrosecondsPerInvocation="220" maxMicrosecondsPerInvocation="3672" standardDeviationMicrosecondsPerInvocation="556"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="18" invocations="132" avgMicrosecondsPerInvocation="137" maxMicrosecondsPerInvocation="1045" standardDeviationMicrosecondsPerInvocation="204"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="17" invocations="132" avgMicrosecondsPerInvocation="134" maxMicrosecondsPerInvocation="5367" standardDeviationMicrosecondsPerInvocation="491"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="17" invocations="83" avgMicrosecondsPerInvocation="212" maxMicrosecondsPerInvocation="4212" standardDeviationMicrosecondsPerInvocation="573"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="16" invocations="132" avgMicrosecondsPerInvocation="122" maxMicrosecondsPerInvocation="1364" standardDeviationMicrosecondsPerInvocation="260"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ResourceInMultipleThreadsDetector" totalMilliseconds="12" invocations="19" avgMicrosecondsPerInvocation="656" maxMicrosecondsPerInvocation="5820" standardDeviationMicrosecondsPerInvocation="1256"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.file.PathTraversalDetector" totalMilliseconds="12" invocations="19" avgMicrosecondsPerInvocation="651" maxMicrosecondsPerInvocation="9649" standardDeviationMicrosecondsPerInvocation="2123"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindInconsistentSync2" totalMilliseconds="12" invocations="19" avgMicrosecondsPerInvocation="649" maxMicrosecondsPerInvocation="7874" standardDeviationMicrosecondsPerInvocation="1752"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ConstructorThrow" totalMilliseconds="12" invocations="19" avgMicrosecondsPerInvocation="642" maxMicrosecondsPerInvocation="2271" standardDeviationMicrosecondsPerInvocation="617"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ConstantPoolGenFactory" totalMilliseconds="12" invocations="19" avgMicrosecondsPerInvocation="637" maxMicrosecondsPerInvocation="8434" standardDeviationMicrosecondsPerInvocation="1924"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindReturnRef" totalMilliseconds="12" invocations="19" avgMicrosecondsPerInvocation="631" maxMicrosecondsPerInvocation="3986" standardDeviationMicrosecondsPerInvocation="1019"/>
+    </FindBugsProfile>
+  </FindBugsSummary>
+  <ClassFeatures></ClassFeatures>
+  <History></History>
+</BugCollection>

@@ -1,0 +1,16 @@
+﻿=== docker compose ps (AFTER hardening) ===
+NAME                   IMAGE                     COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+webgoat-audit-client   python:3.12-slim          "sleep infinity"         audit-client   13 seconds ago   Up 12 seconds             
+webgoat-audit-target   bpz-rgr-webgoat-webgoat   "java -Duser.home=/h…"   webgoat        13 seconds ago   Up 12 seconds (healthy)   
+
+=== Non-root user check (id) ===
+uid=1001(webgoat) gid=1001(webgoat) groups=1001(webgoat)
+
+=== /proc/net/route (isolation preserved) ===
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT                                                       
+eth0	00001DAC	00000000	0001	0	0	0	00FFFFFF	0	0	0                                                                               
+
+=== Actuator /actuator/health (details hidden) ===
+HTTP 200
+{"status":"UP"}
+

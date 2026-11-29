@@ -15,7 +15,10 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.xml.XMLConstants;
 import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLStreamConstants;
 import javax.xml.stream.XMLStreamException;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.util.StreamReaderDelegate;
 import org.owasp.webgoat.container.users.WebGoatUser;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
@@ -70,13 +73,25 @@ public class CommentsCache {
     var jc = JAXBContext.newInstance(Comment.class);
     var xif = XMLInputFactory.newInstance();
 
-    // TODO fix me disabled for now.
-    if (securityEnabled) {
-      xif.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, ""); // Compliant
-      xif.setProperty(XMLConstants.ACCESS_EXTERNAL_SCHEMA, ""); // compliant
-    }
+    // Unconditionally disable DTDs and external entities to prevent XXE (CWE-611, CWE-827)
+    xif.setProperty(XMLInputFactory.SUPPORT_DTD, false);
+    xif.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
+    xif.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+    xif.setProperty(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
 
-    var xsr = xif.createXMLStreamReader(new StringReader(xml));
+    var rawReader = xif.createXMLStreamReader(new StringReader(xml));
+    // Fail-closed: JDK StAX silently skips empty DOCTYPE when SUPPORT_DTD=false; reject any DTD event
+    XMLStreamReader xsr =
+        new StreamReaderDelegate(rawReader) {
+          @Override
+          public int next() throws XMLStreamException {
+            int event = super.next();
+            if (event == XMLStreamConstants.DTD) {
+              throw new XMLStreamException("DOCTYPE declarations are disallowed");
+            }
+            return event;
+          }
+        };
 
     var unmarshaller = jc.createUnmarshaller();
     return (Comment) unmarshaller.unmarshal(xsr);
@@ -88,7 +103,7 @@ public class CommentsCache {
     if (visibleForAllUsers) {
       comments.add(comment);
     } else {
-      var comments = userComments.getOrDefault(user.getUsername(), new Comments());
+      var comments = userComments.getOrDefault(user, new Comments());
       comments.add(comment);
       userComments.put(user, comments);
     }

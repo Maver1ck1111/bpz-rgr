@@ -9,20 +9,21 @@ import static org.owasp.webgoat.container.assignments.AttackResultBuilder.succes
 import static org.springframework.http.MediaType.ALL_VALUE;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.exec.OS;
-import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.owasp.webgoat.container.CurrentUser;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
 import org.owasp.webgoat.container.assignments.AttackResult;
 import org.owasp.webgoat.container.users.WebGoatUser;
 import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+@Slf4j
 @RestController
 @AssignmentHints({
   "xxe.hints.simple.xxe.1",
@@ -51,13 +52,14 @@ public class SimpleXXE implements AssignmentEndpoint {
       @RequestBody String commentStr, @CurrentUser WebGoatUser user) {
     String error = "";
     try {
-      var comment = comments.parseXml(commentStr, false);
+      var comment = comments.parseXml(commentStr, true);
       comments.addComment(comment, user, false);
       if (checkSolution(comment)) {
         return success(this).build();
       }
     } catch (Exception e) {
-      error = ExceptionUtils.getStackTrace(e);
+      log.warn("Rejected invalid or disallowed XML comment on /xxe/simple");
+      error = "Invalid or disallowed XML document";
     }
     return failed(this).output(error).build();
   }
@@ -74,10 +76,7 @@ public class SimpleXXE implements AssignmentEndpoint {
     return success;
   }
 
-  @RequestMapping(
-      path = "/xxe/sampledtd",
-      consumes = ALL_VALUE,
-      produces = MediaType.TEXT_PLAIN_VALUE)
+  @GetMapping(path = "/xxe/sampledtd", produces = MediaType.TEXT_PLAIN_VALUE)
   @ResponseBody
   public String getSampleDTDFile() {
     return """

@@ -60,7 +60,7 @@ public class BlindSendFileAssignment implements AssignmentEndpoint, Initializabl
     try {
       Files.writeString(new File(targetDirectory, "secret.txt").toPath(), fileContents, UTF_8);
     } catch (IOException e) {
-      log.error("Unable to write 'secret.txt' to '{}", targetDirectory);
+      log.error("Unable to write 'secret.txt' to user XXE directory");
     }
   }
 
@@ -76,13 +76,14 @@ public class BlindSendFileAssignment implements AssignmentEndpoint, Initializabl
     }
 
     try {
-      Comment comment = comments.parseXml(commentStr, false);
+      Comment comment = comments.parseXml(commentStr, true);
       if (fileContentsForUser.contains(comment.getText())) {
         comment.setText("Nice try, you need to send the file to WebWolf");
       }
       comments.addComment(comment, user, false);
     } catch (Exception e) {
-      return failed(this).output(e.toString()).build();
+      log.warn("Rejected invalid or disallowed XML payload on /xxe/blind");
+      return failed(this).output("Invalid or disallowed XML document").build();
     }
     return failed(this).build();
   }

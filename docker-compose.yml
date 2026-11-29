@@ -1,4 +1,4 @@
-# Isolated Audit Environment for OWASP WebGoat v2025.3 (Variant 3: Serialization & XXE)
+# Isolated Hardened Audit Environment for OWASP WebGoat (Variant 3: Serialization & XXE)
 # Network has internal: true (no default gateway, no route to external networks).
 
 services:
@@ -13,7 +13,12 @@ services:
       - WEBGOAT_PORT=8080
       - WEBWOLF_HOST=0.0.0.0
       - WEBWOLF_PORT=9090
+      - WEBGOAT_SSLENABLED=false
       - TZ=Europe/Kyiv
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     networks:
       isolated_audit_net:
         ipv4_address: 172.29.0.10
@@ -24,8 +29,11 @@ services:
     container_name: webgoat-audit-client
     hostname: audit-client
     command: ["sleep", "infinity"]
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     volumes:
-      - ./poc:/audit/poc:ro
       - ./evidence:/audit/evidence
     networks:
       isolated_audit_net:

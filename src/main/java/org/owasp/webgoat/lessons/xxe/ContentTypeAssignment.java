@@ -13,8 +13,7 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.util.Optional;
-import org.apache.commons.exec.OS;
-import org.apache.commons.lang3.exception.ExceptionUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.owasp.webgoat.container.CurrentUser;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
@@ -27,14 +26,10 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+@Slf4j
 @RestController
 @AssignmentHints({"xxe.hints.content.type.xxe.1", "xxe.hints.content.type.xxe.2"})
 public class ContentTypeAssignment implements AssignmentEndpoint {
-
-  private static final String[] DEFAULT_LINUX_DIRECTORIES = {"usr", "etc", "var"};
-  private static final String[] DEFAULT_WINDOWS_DIRECTORIES = {
-    "Windows", "Program Files (x86)", "Program Files", "pagefile.sys"
-  };
 
   private final CommentsCache comments;
 
@@ -48,27 +43,19 @@ public class ContentTypeAssignment implements AssignmentEndpoint {
       @RequestBody String commentStr,
       @RequestHeader("Content-Type") String contentType,
       @CurrentUser WebGoatUser user) {
-    AttackResult attackResult = failed(this).build();
-
-    if (APPLICATION_JSON_VALUE.equals(contentType)) {
+    if (contentType != null && contentType.toLowerCase().startsWith(APPLICATION_JSON_VALUE)) {
       parseJson(commentStr).ifPresent(c -> comments.addComment(c, user, true));
-      attackResult = failed(this).feedback("xxe.content.type.feedback.json").build();
+      return failed(this).feedback("xxe.content.type.feedback.json").build();
     }
 
-    if (null != contentType && contentType.contains(MediaType.APPLICATION_XML_VALUE)) {
-      try {
-        Comment comment = comments.parseXml(commentStr, false);
-        comments.addComment(comment, user, false);
-        if (checkSolution(comment)) {
-          attackResult = success(this).build();
-        }
-      } catch (Exception e) {
-        String error = ExceptionUtils.getStackTrace(e);
-        attackResult = failed(this).feedback("xxe.content.type.feedback.xml").output(error).build();
-      }
+    // Reject unexpected Content-Type switching (e.g., application/xml on JSON endpoint, CWE-436/611)
+    if (contentType != null && contentType.contains(MediaType.APPLICATION_XML_VALUE)) {
+      log.warn("Rejected unsupported application/xml Content-Type on JSON endpoint /xxe/content-type");
     }
-
-    return attackResult;
+    return failed(this)
+        .feedback("xxe.content.type.feedback.xml")
+        .output("Unsupported Content-Type: only application/json is accepted")
+        .build();
   }
 
   protected Optional<Comment> parseJson(String comment) {
@@ -78,17 +65,5 @@ public class ContentTypeAssignment implements AssignmentEndpoint {
     } catch (IOException e) {
       return empty();
     }
-  }
-
-  private boolean checkSolution(Comment comment) {
-    String[] directoriesToCheck =
-        OS.isFamilyMac() || OS.isFamilyUnix()
-            ? DEFAULT_LINUX_DIRECTORIES
-            : DEFAULT_WINDOWS_DIRECTORIES;
-    boolean success = false;
-    for (String directory : directoriesToCheck) {
-      success |= org.apache.commons.lang3.StringUtils.contains(comment.getText(), directory);
-    }
-    return success;
   }
 }

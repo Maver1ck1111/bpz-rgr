@@ -1,8 +1,8 @@
-# We need JDK as some of the lessons needs to be able to compile Java code
+# Hardened Dockerfile for OWASP WebGoat (Variant 3: Serialization & XXE Remediation)
 FROM docker.io/eclipse-temurin:23-jdk-noble
 
-LABEL name="WebGoat: A deliberately insecure Web Application"
-LABEL maintainer="WebGoat team"
+LABEL name="WebGoat Hardened (Variant 3 Audit)"
+LABEL maintainer="Daniil Borysov (IP-35)"
 
 RUN \
   useradd -ms /bin/bash webgoat && \
@@ -16,25 +16,17 @@ COPY --chown=webgoat target/webgoat-*.jar /home/webgoat/webgoat.jar
 EXPOSE 8080
 EXPOSE 9090
 
-ENV TZ=Europe/Amsterdam
+ENV TZ=Europe/Kyiv
 
 WORKDIR /home/webgoat
+
+# Removed unnecessary --add-opens reflection flags previously required by XStream 1.4.5
 ENTRYPOINT [ "java", \
    "-Duser.home=/home/webgoat", \
    "-Dfile.encoding=UTF-8", \
-   "--add-opens", "java.base/java.lang=ALL-UNNAMED", \
-   "--add-opens", "java.base/java.util=ALL-UNNAMED", \
-   "--add-opens", "java.base/java.lang.reflect=ALL-UNNAMED", \
-   "--add-opens", "java.base/java.text=ALL-UNNAMED", \
-   "--add-opens", "java.desktop/java.beans=ALL-UNNAMED", \
-   "--add-opens", "java.desktop/java.awt.font=ALL-UNNAMED", \
-   "--add-opens", "java.base/sun.nio.ch=ALL-UNNAMED", \
-   "--add-opens", "java.base/java.io=ALL-UNNAMED", \
-   "--add-opens", "java.base/java.util=ALL-UNNAMED", \
-   "--add-opens", "java.base/sun.nio.ch=ALL-UNNAMED", \
-   "--add-opens", "java.base/java.io=ALL-UNNAMED", \
    "-Drunning.in.docker=true", \
    "-jar", "webgoat.jar", "--server.address", "0.0.0.0" ]
 
-HEALTHCHECK --interval=5s --timeout=3s \
-  CMD curl --fail http://localhost:8080/WebGoat/actuator/health || exit 1
+# Native bash /dev/tcp health probe (works without curl in temurin-noble image)
+HEALTHCHECK --interval=10s --timeout=5s --start-period=25s --retries=3 \
+  CMD bash -c "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /WebGoat/actuator/health HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3 && grep -q '\"status\":\"UP\"' <&3" || exit 1

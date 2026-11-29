@@ -27,15 +27,17 @@ public class Ping {
       @RequestHeader("User-Agent") String userAgent,
       @RequestParam(required = false) String text,
       @CurrentUsername String username) {
-    String logLine = String.format("%s %s %s", "GET", userAgent, text);
-    log.debug(logLine);
+    String safeUa = userAgent == null ? "" : userAgent.replaceAll("[\\r\\n]", "_");
+    String safeText = text == null ? "" : text.replaceAll("[\\r\\n]", "_");
+    String logLine = String.format("%s %s %s", "GET", safeUa, safeText);
+    log.debug("Logged XXE ping request");
     File logFile = new File(webGoatHomeDirectory, "/XXE/log" + username + ".txt");
     try {
       try (PrintWriter pw = new PrintWriter(logFile)) {
         pw.println(logLine);
       }
     } catch (FileNotFoundException e) {
-      log.error("Error occurred while writing the logfile", e);
+      log.error("Error occurred while writing the logfile");
     }
     return "";
   }
