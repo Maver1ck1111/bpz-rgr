@@ -1,0 +1,999 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.9.3" sequence="0" timestamp="1795945466379" analysisTimestamp="1795946007874" release="">
+  <Project projectName="">
+    <Jar>C:\Users\test\.gemini\antigravity\scratch\bpz-rgr-webgoat\target\classes\org\owasp\webgoat\lessons\xxe</Jar>
+    <Jar>C:\Users\test\.gemini\antigravity\scratch\bpz-rgr-webgoat\target\classes\org\owasp\webgoat\lessons\deserialization</Jar>
+    <Jar>C:\Users\test\.gemini\antigravity\scratch\bpz-rgr-webgoat\target\classes\org\owasp\webgoat\lessons\vulnerablecomponents</Jar>
+    <Jar>C:\Users\test\.gemini\antigravity\scratch\bpz-rgr-webgoat\target\classes\org\dummy\insecure\framework</Jar>
+  </Project>
+  <BugInstance type="COMMAND_INJECTION" priority="2" rank="12" abbrev="SECCI" category="SECURITY" instanceHash="339f7bea3eb4679beb13723a7921e12f" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="78">
+    <ShortMessage>Potential Command Injection</ShortMessage>
+    <LongMessage>This usage of java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; can be vulnerable to Command Injection</LongMessage>
+    <Class classname="org.dummy.insecure.framework.VulnerableTaskHolder" primary="true">
+      <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="15" end="79" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+        <Message>At VulnerableTaskHolder.java:[lines 15-79]</Message>
+      </SourceLine>
+      <Message>In class org.dummy.insecure.framework.VulnerableTaskHolder</Message>
+    </Class>
+    <Method classname="org.dummy.insecure.framework.VulnerableTaskHolder" name="readObject" signature="(Ljava/io/ObjectInputStream;)V" isStatic="false" primary="true">
+      <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="50" end="79" startBytecode="0" endBytecode="423" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java"/>
+      <Message>In method org.dummy.insecure.framework.VulnerableTaskHolder.readObject(ObjectInputStream)</Message>
+    </Method>
+    <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" primary="true" start="69" end="69" startBytecode="150" endBytecode="150" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+      <Message>At VulnerableTaskHolder.java:[line 69]</Message>
+    </SourceLine>
+    <String value="java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process;" role="Sink method">
+      <Message>Sink method java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process;</Message>
+    </String>
+    <String value="0" role="Sink parameter">
+      <Message>Sink parameter 0</Message>
+    </String>
+    <String value="org/dummy/insecure/framework/VulnerableTaskHolder.taskAction" role="Unknown source">
+      <Message>Unknown source org/dummy/insecure/framework/VulnerableTaskHolder.taskAction</Message>
+    </String>
+    <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="69" end="69" startBytecode="147" endBytecode="147" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+      <Message>At VulnerableTaskHolder.java:[line 69]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="CRLF_INJECTION_LOGS" priority="2" rank="12" abbrev="SECCRLFLOG" category="SECURITY" instanceHash="eedf2898647c8d25b93d46fe2ca6854f" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="117">
+    <ShortMessage>Potential CRLF Injection for logs</ShortMessage>
+    <LongMessage>This use of org/slf4j/Logger.info(Ljava/lang/String;)V might be used to include CRLF characters into log messages</LongMessage>
+    <Class classname="org.dummy.insecure.framework.VulnerableTaskHolder" primary="true">
+      <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="15" end="79" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+        <Message>At VulnerableTaskHolder.java:[lines 15-79]</Message>
+      </SourceLine>
+      <Message>In class org.dummy.insecure.framework.VulnerableTaskHolder</Message>
+    </Class>
+    <Method classname="org.dummy.insecure.framework.VulnerableTaskHolder" name="readObject" signature="(Ljava/io/ObjectInputStream;)V" isStatic="false" primary="true">
+      <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="50" end="79" startBytecode="0" endBytecode="423" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java"/>
+      <Message>In method org.dummy.insecure.framework.VulnerableTaskHolder.readObject(ObjectInputStream)</Message>
+    </Method>
+    <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" primary="true" start="73" end="73" startBytecode="191" endBytecode="191" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+      <Message>At VulnerableTaskHolder.java:[line 73]</Message>
+    </SourceLine>
+    <String value="org/slf4j/Logger.info(Ljava/lang/String;)V" role="Sink method">
+      <Message>Sink method org/slf4j/Logger.info(Ljava/lang/String;)V</Message>
+    </String>
+    <String value="0" role="Sink parameter">
+      <Message>Sink parameter 0</Message>
+    </String>
+    <String value="java/io/BufferedReader.readLine()Ljava/lang/String;" role="Tainted source">
+      <Message>Tainted source java/io/BufferedReader.readLine()Ljava/lang/String;</Message>
+    </String>
+    <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="72" end="72" startBytecode="177" endBytecode="177" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+      <Message>At VulnerableTaskHolder.java:[line 72]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="CRLF_INJECTION_LOGS" priority="3" rank="15" abbrev="SECCRLFLOG" category="SECURITY" instanceHash="f9ce3489748a56371b8ee100d6a939cb" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="117">
+    <ShortMessage>Potential CRLF Injection for logs</ShortMessage>
+    <LongMessage>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</LongMessage>
+    <Class classname="org.dummy.insecure.framework.VulnerableTaskHolder" primary="true">
+      <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="15" end="79" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+        <Message>At VulnerableTaskHolder.java:[lines 15-79]</Message>
+      </SourceLine>
+      <Message>In class org.dummy.insecure.framework.VulnerableTaskHolder</Message>
+    </Class>
+    <Method classname="org.dummy.insecure.framework.VulnerableTaskHolder" name="readObject" signature="(Ljava/io/ObjectInputStream;)V" isStatic="false" primary="true">
+      <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="50" end="79" startBytecode="0" endBytecode="423" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java"/>
+      <Message>In method org.dummy.insecure.framework.VulnerableTaskHolder.readObject(ObjectInputStream)</Message>
+    </Method>
+    <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" primary="true" start="53" end="53" startBytecode="13" endBytecode="13" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+      <Message>At VulnerableTaskHolder.java:[line 53]</Message>
+    </SourceLine>
+    <String value="org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V" role="Sink method">
+      <Message>Sink method org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V</Message>
+    </String>
+    <String value="0" role="Sink parameter">
+      <Message>Sink parameter 0</Message>
+    </String>
+    <String value="org/dummy/insecure/framework/VulnerableTaskHolder.taskName" role="Unknown source">
+      <Message>Unknown source org/dummy/insecure/framework/VulnerableTaskHolder.taskName</Message>
+    </String>
+    <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="53" end="53" startBytecode="10" endBytecode="10" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+      <Message>At VulnerableTaskHolder.java:[line 53]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="CRLF_INJECTION_LOGS" priority="3" rank="15" abbrev="SECCRLFLOG" category="SECURITY" instanceHash="22bf69d845db711d8c8cbb0cc19af9c4" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="117">
+    <ShortMessage>Potential CRLF Injection for logs</ShortMessage>
+    <LongMessage>This use of org/slf4j/Logger.debug(Ljava/lang/String;)V might be used to include CRLF characters into log messages</LongMessage>
+    <Class classname="org.dummy.insecure.framework.VulnerableTaskHolder" primary="true">
+      <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="15" end="79" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+        <Message>At VulnerableTaskHolder.java:[lines 15-79]</Message>
+      </SourceLine>
+      <Message>In class org.dummy.insecure.framework.VulnerableTaskHolder</Message>
+    </Class>
+    <Method classname="org.dummy.insecure.framework.VulnerableTaskHolder" name="readObject" signature="(Ljava/io/ObjectInputStream;)V" isStatic="false" primary="true">
+      <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="50" end="79" startBytecode="0" endBytecode="423" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java"/>
+      <Message>In method org.dummy.insecure.framework.VulnerableTaskHolder.readObject(ObjectInputStream)</Message>
+    </Method>
+    <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" primary="true" start="60" end="60" startBytecode="78" endBytecode="78" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+      <Message>At VulnerableTaskHolder.java:[line 60]</Message>
+    </SourceLine>
+    <String value="org/slf4j/Logger.debug(Ljava/lang/String;)V" role="Sink method">
+      <Message>Sink method org/slf4j/Logger.debug(Ljava/lang/String;)V</Message>
+    </String>
+    <String value="0" role="Sink parameter">
+      <Message>Sink parameter 0</Message>
+    </String>
+    <String value="org/dummy/insecure/framework/VulnerableTaskHolder.toString()Ljava/lang/String;" role="Unknown source">
+      <Message>Unknown source org/dummy/insecure/framework/VulnerableTaskHolder.toString()Ljava/lang/String;</Message>
+    </String>
+    <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="60" end="60" startBytecode="75" endBytecode="75" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+      <Message>At VulnerableTaskHolder.java:[line 60]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="CRLF_INJECTION_LOGS" priority="3" rank="15" abbrev="SECCRLFLOG" category="SECURITY" instanceHash="f3586fb0c941cf357c60aecc8dbb7db6" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="117">
+    <ShortMessage>Potential CRLF Injection for logs</ShortMessage>
+    <LongMessage>This use of org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</LongMessage>
+    <Class classname="org.dummy.insecure.framework.VulnerableTaskHolder" primary="true">
+      <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="15" end="79" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+        <Message>At VulnerableTaskHolder.java:[lines 15-79]</Message>
+      </SourceLine>
+      <Message>In class org.dummy.insecure.framework.VulnerableTaskHolder</Message>
+    </Class>
+    <Method classname="org.dummy.insecure.framework.VulnerableTaskHolder" name="readObject" signature="(Ljava/io/ObjectInputStream;)V" isStatic="false" primary="true">
+      <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="50" end="79" startBytecode="0" endBytecode="423" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java"/>
+      <Message>In method org.dummy.insecure.framework.VulnerableTaskHolder.readObject(ObjectInputStream)</Message>
+    </Method>
+    <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" primary="true" start="67" end="67" startBytecode="138" endBytecode="138" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+      <Message>At VulnerableTaskHolder.java:[line 67]</Message>
+    </SourceLine>
+    <String value="org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V" role="Sink method">
+      <Message>Sink method org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V</Message>
+    </String>
+    <String value="0" role="Sink parameter">
+      <Message>Sink parameter 0</Message>
+    </String>
+    <String value="org/dummy/insecure/framework/VulnerableTaskHolder.taskAction" role="Unknown source">
+      <Message>Unknown source org/dummy/insecure/framework/VulnerableTaskHolder.taskAction</Message>
+    </String>
+    <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="67" end="67" startBytecode="135" endBytecode="135" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+      <Message>At VulnerableTaskHolder.java:[line 67]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="DESERIALIZATION_GADGET" priority="3" rank="15" abbrev="SECDESGAD" category="SECURITY" instanceHash="a5fbd213291e5bcf5fa6031a32c10967" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="502">
+    <ShortMessage>This class could be used as deserialization gadget</ShortMessage>
+    <LongMessage>This class could make application using serialization vulnerable</LongMessage>
+    <Class classname="org.dummy.insecure.framework.VulnerableTaskHolder" primary="true">
+      <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="15" end="79" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java">
+        <Message>At VulnerableTaskHolder.java:[lines 15-79]</Message>
+      </SourceLine>
+      <Message>In class org.dummy.insecure.framework.VulnerableTaskHolder</Message>
+    </Class>
+    <SourceLine classname="org.dummy.insecure.framework.VulnerableTaskHolder" start="15" end="79" sourcefile="VulnerableTaskHolder.java" sourcepath="org/dummy/insecure/framework/VulnerableTaskHolder.java" synthetic="true">
+      <Message>At VulnerableTaskHolder.java:[lines 15-79]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="OBJECT_DESERIALIZATION" priority="1" rank="10" abbrev="SECOBDES" category="SECURITY" instanceHash="3b8d6680c4463a6349ccf85f4136aa4e" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="502">
+    <ShortMessage>Object deserialization is used in {1}</ShortMessage>
+    <LongMessage>Object deserialization is used in org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask.completed(String)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" start="30" end="68" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java">
+        <Message>At InsecureDeserializationTask.java:[lines 30-68]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" name="completed" signature="(Ljava/lang/String;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" start="40" end="68" startBytecode="0" endBytecode="785" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java"/>
+      <Message>In method org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask.completed(String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" primary="true" start="45" end="45" startBytecode="45" endBytecode="45" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java">
+      <Message>At InsecureDeserializationTask.java:[line 45]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="68ef52556980b83f8417ba8086e20d2f" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" start="30" end="68" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java">
+        <Message>At InsecureDeserializationTask.java:[lines 30-68]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" name="completed" signature="(Ljava/lang/String;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" start="40" end="68" startBytecode="0" endBytecode="785" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java"/>
+      <Message>In method org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask.completed(String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" start="40" end="68" startBytecode="0" endBytecode="785" sourcefile="InsecureDeserializationTask.java" sourcepath="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java" synthetic="true">
+      <Message>At InsecureDeserializationTask.java:[lines 40-68]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="OBJECT_DESERIALIZATION" priority="1" rank="10" abbrev="SECOBDES" category="SECURITY" instanceHash="2e2f7d529273a2d85833e4dd35a6620e" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="502">
+    <ShortMessage>Object deserialization is used in {1}</ShortMessage>
+    <LongMessage>Object deserialization is used in org.owasp.webgoat.lessons.deserialization.SerializationHelper.fromString(String)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.deserialization.SerializationHelper" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.SerializationHelper" start="16" end="53" sourcefile="SerializationHelper.java" sourcepath="org/owasp/webgoat/lessons/deserialization/SerializationHelper.java">
+        <Message>At SerializationHelper.java:[lines 16-53]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.deserialization.SerializationHelper</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.deserialization.SerializationHelper" name="fromString" signature="(Ljava/lang/String;)Ljava/lang/Object;" isStatic="true" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.deserialization.SerializationHelper" start="21" end="25" startBytecode="0" endBytecode="122" sourcefile="SerializationHelper.java" sourcepath="org/owasp/webgoat/lessons/deserialization/SerializationHelper.java"/>
+      <Message>In method org.owasp.webgoat.lessons.deserialization.SerializationHelper.fromString(String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.deserialization.SerializationHelper" primary="true" start="23" end="23" startBytecode="25" endBytecode="25" sourcefile="SerializationHelper.java" sourcepath="org/owasp/webgoat/lessons/deserialization/SerializationHelper.java">
+      <Message>At SerializationHelper.java:[line 23]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="1151ef8d2e31a9999e542fbd87c64248" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" start="22" end="58" sourcefile="VulnerableComponentsLesson.java" sourcepath="org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponentsLesson.java">
+        <Message>At VulnerableComponentsLesson.java:[lines 22-58]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" name="completed" signature="(Ljava/lang/String;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" start="26" end="58" startBytecode="0" endBytecode="420" sourcefile="VulnerableComponentsLesson.java" sourcepath="org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponentsLesson.java"/>
+      <Message>In method org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson.completed(String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" start="26" end="58" startBytecode="0" endBytecode="420" sourcefile="VulnerableComponentsLesson.java" sourcepath="org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponentsLesson.java" synthetic="true">
+      <Message>At VulnerableComponentsLesson.java:[lines 26-58]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="CRLF_INJECTION_LOGS" priority="3" rank="15" abbrev="SECCRLFLOG" category="SECURITY" instanceHash="c4980cfc6d7411ebd8f3f29b339e1f44" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="117">
+    <ShortMessage>Potential CRLF Injection for logs</ShortMessage>
+    <LongMessage>This use of org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;)V might be used to include CRLF characters into log messages</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="32" end="95" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java">
+        <Message>At BlindSendFileAssignment.java:[lines 32-95]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" name="createSecretFileWithRandomContents" signature="(Lorg/owasp/webgoat/container/users/WebGoatUser;)V" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="54" end="65" startBytecode="0" endBytecode="245" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment.createSecretFileWithRandomContents(WebGoatUser)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" primary="true" start="63" end="63" startBytecode="92" endBytecode="92" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java">
+      <Message>At BlindSendFileAssignment.java:[line 63]</Message>
+    </SourceLine>
+    <String value="org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;)V" role="Sink method">
+      <Message>Sink method org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;)V</Message>
+    </String>
+    <String value="0" role="Sink parameter">
+      <Message>Sink parameter 0</Message>
+    </String>
+    <String value="java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V" role="Unknown source">
+      <Message>Unknown source java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V</Message>
+    </String>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="56" end="56" startBytecode="40" endBytecode="40" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java">
+      <Message>At BlindSendFileAssignment.java:[line 56]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="PATH_TRAVERSAL_IN" priority="2" rank="12" abbrev="SECPTI" category="SECURITY" instanceHash="6cb3a29ae8295cace930f60738c8f1d8" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="22">
+    <ShortMessage>Potential Path Traversal (file read)</ShortMessage>
+    <LongMessage>This API (java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V) reads a file whose location might be specified by user input</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="32" end="95" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java">
+        <Message>At BlindSendFileAssignment.java:[lines 32-95]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" name="createSecretFileWithRandomContents" signature="(Lorg/owasp/webgoat/container/users/WebGoatUser;)V" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="54" end="65" startBytecode="0" endBytecode="245" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment.createSecretFileWithRandomContents(WebGoatUser)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" primary="true" start="56" end="56" startBytecode="40" endBytecode="40" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java">
+      <Message>At BlindSendFileAssignment.java:[line 56]</Message>
+    </SourceLine>
+    <String value="java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V" role="Sink method">
+      <Message>Sink method java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V</Message>
+    </String>
+    <String value="0" role="Sink parameter">
+      <Message>Sink parameter 0</Message>
+    </String>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="569faf19c4d1972a569b05c738dfd707" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="32" end="95" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java">
+        <Message>At BlindSendFileAssignment.java:[lines 32-95]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" name="addComment" signature="(Ljava/lang/String;Lorg/owasp/webgoat/container/users/WebGoatUser;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="71" end="87" startBytecode="0" endBytecode="284" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment.addComment(String, WebGoatUser)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" start="71" end="87" startBytecode="0" endBytecode="284" sourcefile="BlindSendFileAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java" synthetic="true">
+      <Message>At BlindSendFileAssignment.java:[lines 71-87]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="XXE_XMLSTREAMREADER" priority="2" rank="12" abbrev="SECXXESTR" category="SECURITY" instanceHash="2a7ed14a50d139d3e691f1ad30d57258" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="611">
+    <ShortMessage>XML parsing vulnerable to XXE (XMLStreamReader)</ShortMessage>
+    <LongMessage>The XML parsing is vulnerable to XML External Entity attacks</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.CommentsCache" primary="true" classAnnotationNames="org.springframework.stereotype.Component,org.springframework.context.annotation.Scope">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.CommentsCache" start="33" end="101" sourcefile="CommentsCache.java" sourcepath="org/owasp/webgoat/lessons/xxe/CommentsCache.java">
+        <Message>At CommentsCache.java:[lines 33-101]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.CommentsCache</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.CommentsCache" name="parseXml" signature="(Ljava/lang/String;Z)Lorg/owasp/webgoat/lessons/xxe/Comment;" isStatic="false" primary="true" classAnnotationNames="org.springframework.stereotype.Component,org.springframework.context.annotation.Scope">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.CommentsCache" start="70" end="82" startBytecode="0" endBytecode="220" sourcefile="CommentsCache.java" sourcepath="org/owasp/webgoat/lessons/xxe/CommentsCache.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.CommentsCache.parseXml(String, boolean)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.CommentsCache" primary="true" start="79" end="79" startBytecode="50" endBytecode="50" sourcefile="CommentsCache.java" sourcepath="org/owasp/webgoat/lessons/xxe/CommentsCache.java">
+      <Message>At CommentsCache.java:[line 79]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="ba8fd0a7b772ac25b4f74bcb45e199c0" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.CommentsEndpoint is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" start="23" end="31" sourcefile="CommentsEndpoint.java" sourcepath="org/owasp/webgoat/lessons/xxe/CommentsEndpoint.java">
+        <Message>At CommentsEndpoint.java:[lines 23-31]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.CommentsEndpoint</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" name="retrieveComments" signature="(Lorg/owasp/webgoat/container/users/WebGoatUser;)Ljava/util/Collection;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" start="31" end="31" startBytecode="0" endBytecode="60" sourcefile="CommentsEndpoint.java" sourcepath="org/owasp/webgoat/lessons/xxe/CommentsEndpoint.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.CommentsEndpoint.retrieveComments(WebGoatUser)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" start="31" end="31" startBytecode="0" endBytecode="60" sourcefile="CommentsEndpoint.java" sourcepath="org/owasp/webgoat/lessons/xxe/CommentsEndpoint.java" synthetic="true">
+      <Message>At CommentsEndpoint.java:[line 31]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="81ed6ff444f01aa3b157f958d81f4159" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.ContentTypeAssignment is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" start="34" end="92" sourcefile="ContentTypeAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/ContentTypeAssignment.java">
+        <Message>At ContentTypeAssignment.java:[lines 34-92]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.ContentTypeAssignment</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" name="createNewUser" signature="(Ljava/lang/String;Ljava/lang/String;Lorg/owasp/webgoat/container/users/WebGoatUser;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" start="51" end="71" startBytecode="0" endBytecode="326" sourcefile="ContentTypeAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/ContentTypeAssignment.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.ContentTypeAssignment.createNewUser(String, String, WebGoatUser)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" start="51" end="71" startBytecode="0" endBytecode="326" sourcefile="ContentTypeAssignment.java" sourcepath="org/owasp/webgoat/lessons/xxe/ContentTypeAssignment.java" synthetic="true">
+      <Message>At ContentTypeAssignment.java:[lines 51-71]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="CRLF_INJECTION_LOGS" priority="2" rank="12" abbrev="SECCRLFLOG" category="SECURITY" instanceHash="649dc2a0cda8dcda867054bc29498195" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="117">
+    <ShortMessage>Potential CRLF Injection for logs</ShortMessage>
+    <LongMessage>This use of org/slf4j/Logger.debug(Ljava/lang/String;)V might be used to include CRLF characters into log messages</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.Ping" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="18" end="40" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java">
+        <Message>At Ping.java:[lines 18-40]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.Ping</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.Ping" name="logRequest" signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" isStatic="false" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="30" end="40" startBytecode="0" endBytecode="378" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.Ping.logRequest(String, String, String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" primary="true" start="31" end="31" startBytecode="29" endBytecode="29" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java">
+      <Message>At Ping.java:[line 31]</Message>
+    </SourceLine>
+    <String value="org/slf4j/Logger.debug(Ljava/lang/String;)V" role="Sink method">
+      <Message>Sink method org/slf4j/Logger.debug(Ljava/lang/String;)V</Message>
+    </String>
+    <String value="0" role="Sink parameter">
+      <Message>Sink parameter 0</Message>
+    </String>
+    <String value="org/owasp/webgoat/lessons/xxe/Ping.logRequest(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; parameter 2" role="Tainted source">
+      <Message>Tainted source org/owasp/webgoat/lessons/xxe/Ping.logRequest(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; parameter 2</Message>
+    </String>
+    <String value="org/owasp/webgoat/lessons/xxe/Ping.logRequest(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; parameter 1" role="Tainted source">
+      <Message>Tainted source org/owasp/webgoat/lessons/xxe/Ping.logRequest(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; parameter 1</Message>
+    </String>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="30" end="30" startBytecode="19" endBytecode="19" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java">
+      <Message>At Ping.java:[line 30]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="PATH_TRAVERSAL_IN" priority="2" rank="12" abbrev="SECPTI" category="SECURITY" instanceHash="38c3b75dc416c1c7f739d7a834cddc35" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="22">
+    <ShortMessage>Potential Path Traversal (file read)</ShortMessage>
+    <LongMessage>This API (java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V) reads a file whose location might be specified by user input</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.Ping" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="18" end="40" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java">
+        <Message>At Ping.java:[lines 18-40]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.Ping</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.Ping" name="logRequest" signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" isStatic="false" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="30" end="40" startBytecode="0" endBytecode="378" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.Ping.logRequest(String, String, String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" primary="true" start="32" end="32" startBytecode="48" endBytecode="48" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java">
+      <Message>At Ping.java:[line 32]</Message>
+    </SourceLine>
+    <String value="java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V" role="Sink method">
+      <Message>Sink method java/io/File.&lt;init&gt;(Ljava/lang/String;Ljava/lang/String;)V</Message>
+    </String>
+    <String value="0" role="Sink parameter">
+      <Message>Sink parameter 0</Message>
+    </String>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="523e4392e6f63124aed149d0000846d2" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.Ping is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.Ping" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="18" end="40" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java">
+        <Message>At Ping.java:[lines 18-40]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.Ping</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.Ping" name="logRequest" signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" isStatic="false" primary="true">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="30" end="40" startBytecode="0" endBytecode="378" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.Ping.logRequest(String, String, String)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.Ping" start="30" end="40" startBytecode="0" endBytecode="378" sourcefile="Ping.java" sourcepath="org/owasp/webgoat/lessons/xxe/Ping.java" synthetic="true">
+      <Message>At Ping.java:[lines 30-40]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING" priority="1" rank="10" abbrev="SECSPRCSRFURM" category="SECURITY" instanceHash="512ff90045fcae1b561049a2fa2781e6" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="352">
+    <ShortMessage>Spring CSRF unrestricted RequestMapping</ShortMessage>
+    <LongMessage>Unrestricted Spring&apos;s RequestMapping makes the method vulnerable to CSRF attacks</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="37" end="83" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java">
+        <Message>At SimpleXXE.java:[lines 37-83]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.SimpleXXE</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" name="getSampleDTDFile" signature="()Ljava/lang/String;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="83" end="83" startBytecode="0" endBytecode="44" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.SimpleXXE.getSampleDTDFile()</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="83" end="83" startBytecode="0" endBytecode="44" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java" synthetic="true">
+      <Message>At SimpleXXE.java:[line 83]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="e2d7b6e8cd2f7be95422b4e42ebd70bb" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.SimpleXXE is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="37" end="83" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java">
+        <Message>At SimpleXXE.java:[lines 37-83]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.SimpleXXE</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" name="createNewComment" signature="(Ljava/lang/String;Lorg/owasp/webgoat/container/users/WebGoatUser;)Lorg/owasp/webgoat/container/assignments/AttackResult;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="52" end="62" startBytecode="0" endBytecode="215" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.SimpleXXE.createNewComment(String, WebGoatUser)</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="52" end="62" startBytecode="0" endBytecode="215" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java" synthetic="true">
+      <Message>At SimpleXXE.java:[lines 52-62]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="af9d2c57858b70921aa842ddcb2588f8" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.owasp.webgoat.lessons.xxe.SimpleXXE is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="37" end="83" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java">
+        <Message>At SimpleXXE.java:[lines 37-83]</Message>
+      </SourceLine>
+      <Message>In class org.owasp.webgoat.lessons.xxe.SimpleXXE</Message>
+    </Class>
+    <Method classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" name="getSampleDTDFile" signature="()Ljava/lang/String;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.RestController,org.owasp.webgoat.container.assignments.AssignmentHints">
+      <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="83" end="83" startBytecode="0" endBytecode="44" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java"/>
+      <Message>In method org.owasp.webgoat.lessons.xxe.SimpleXXE.getSampleDTDFile()</Message>
+    </Method>
+    <SourceLine classname="org.owasp.webgoat.lessons.xxe.SimpleXXE" start="83" end="83" startBytecode="0" endBytecode="44" sourcefile="SimpleXXE.java" sourcepath="org/owasp/webgoat/lessons/xxe/SimpleXXE.java" synthetic="true">
+      <Message>At SimpleXXE.java:[line 83]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugCategory category="SECURITY">
+    <Description>Security</Description>
+  </BugCategory>
+  <BugPattern type="CRLF_INJECTION_LOGS" abbrev="SECCRLFLOG" category="SECURITY" cweid="117">
+    <ShortDescription>Potential CRLF Injection for logs</ShortDescription>
+    <Details><![CDATA[
+            
+<p>
+    When data from an untrusted source is put into a logger and not neutralized correctly,
+    an attacker could forge log entries or include malicious content.
+    Inserted false entries could be used to skew statistics, distract the administrator
+    or even to implicate another party in the commission of a malicious act.
+    If the log file is processed automatically, the attacker can render the file unusable
+    by corrupting the format of the file or injecting unexpected characters.
+    An attacker may also inject code or other commands into the log file and take advantage
+    of a vulnerability in the log processing utility (e.g. command injection or XSS).
+</p>
+<br/>
+<p>
+<b>Code at risk:</b><br/>
+<pre>String val = request.getParameter("user");
+String metadata = request.getParameter("metadata");
+[...]
+if(authenticated) {
+    log.info("User " + val + " (" + metadata + ") was authenticated successfully");
+}
+else {
+    log.info("User " + val + " (" + metadata + ") was not authenticated");
+}
+</pre>
+
+A malicious user could send the metadata parameter with the value: <code>"Firefox) was authenticated successfully\r\n[INFO] User bbb (Internet Explorer"</code>.
+</p>
+
+<b>Solution:</b><br/>
+<p>
+You can manually sanitize each parameter.
+<pre>
+log.info("User " + val.replaceAll("[\r\n]","") + " (" + userAgent.replaceAll("[\r\n]","") + ") was not authenticated");
+</pre>
+</p>
+
+<p>
+You can also configure your logger service to replace new line for all message events. Here is sample configuration for LogBack <a href="https://logback.qos.ch/manual/layouts.html#replace">using the <code>replace</code> function</a>.
+<pre>
+&lt;pattern&gt;%-5level - %replace(%msg){'[\r\n]', ''}%n&lt;/pattern&gt;
+</pre>
+</p>
+
+<p>
+Finally, you can use a logger implementation that replace new line by spaces.
+The project <a href="https://github.com/javabeanz/owasp-security-logging">OWASP Security Logging</a> has an implementation for Logback and Log4j.
+</p>
+
+<br/>
+<p>
+    <b>References</b><br/>
+    <a href="https://cwe.mitre.org/data/definitions/117.html">CWE-117: Improper Output Neutralization for Logs</a><br/>
+    <a href="https://cwe.mitre.org/data/definitions/93.html">CWE-93: Improper Neutralization of CRLF Sequences ('CRLF Injection')</a><br/>
+    <a href="https://logback.qos.ch/manual/layouts.html#replace">CWE-93: Improper Neutralization of CRLF Sequences ('CRLF Injection')</a><br/>
+    <a href="https://github.com/javabeanz/owasp-security-logging">OWASP Security Logging</a><br/>
+</p>
+
+
+        ]]></Details>
+  </BugPattern>
+  <BugPattern type="SPRING_ENDPOINT" abbrev="SECSC" category="SECURITY">
+    <ShortDescription>Found Spring endpoint</ShortDescription>
+    <Details><![CDATA[
+            
+<p>This class is a Spring Controller. All methods annotated with <code>RequestMapping</code> (as well as its shortcut annotations <code>GetMapping</code>, <code>PostMapping</code>, <code>PutMapping</code>, <code>DeleteMapping</code>, and <code>PatchMapping</code>) are reachable remotely.
+This class should be analyzed to make sure that remotely exposed methods are safe to expose to potential attackers.</p>
+
+        ]]></Details>
+  </BugPattern>
+  <BugPattern type="PATH_TRAVERSAL_IN" abbrev="SECPTI" category="SECURITY" cweid="22">
+    <ShortDescription>Potential Path Traversal (file read)</ShortDescription>
+    <Details><![CDATA[
+            
+<p>A file is opened to read its content. The filename comes from an <b>input</b> parameter.
+If an unfiltered parameter is passed to this file API, files from an arbitrary filesystem location could be read.</p>
+<p>This rule identifies <b>potential</b> path traversal vulnerabilities. In many cases, the constructed file path cannot be controlled
+by the user. If that is the case, the reported instance is a false positive.</p>
+<br/>
+
+<p>
+    <b>Vulnerable Code:</b><br/>
+<pre>@GET
+@Path("/images/{image}")
+@Produces("images/*")
+public Response getImage(@javax.ws.rs.PathParam("image") String image) {
+    File file = new File("resources/images/", image); //Weak point
+
+    if (!file.exists()) {
+        return Response.status(Status.NOT_FOUND).build();
+    }
+
+    return Response.ok().entity(new FileInputStream(file)).build();
+}</pre>
+</p>
+<br/>
+
+<p>
+    <b>Solution:</b><br/>
+<pre>import org.apache.commons.io.FilenameUtils;
+
+@GET
+@Path("/images/{image}")
+@Produces("images/*")
+public Response getImage(@javax.ws.rs.PathParam("image") String image) {
+    File file = new File("resources/images/", FilenameUtils.getName(image)); //Fix
+
+    if (!file.exists()) {
+        return Response.status(Status.NOT_FOUND).build();
+    }
+
+    return Response.ok().entity(new FileInputStream(file)).build();
+}</pre>
+</p>
+<br/>
+<p>
+<b>References</b><br/>
+<a href="http://projects.webappsec.org/w/page/13246952/Path%20Traversal">WASC: Path Traversal</a><br/>
+<a href="https://www.owasp.org/index.php/Path_Traversal">OWASP: Path Traversal</a><br/>
+<a href="https://capec.mitre.org/data/definitions/126.html">CAPEC-126: Path Traversal</a><br/>
+<a href="https://cwe.mitre.org/data/definitions/22.html">CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')</a>
+</p>
+
+        ]]></Details>
+  </BugPattern>
+  <BugPattern type="COMMAND_INJECTION" abbrev="SECCI" category="SECURITY" cweid="78">
+    <ShortDescription>Potential Command Injection</ShortDescription>
+    <Details><![CDATA[
+            
+<p>The highlighted API is used to execute a system command. If unfiltered input is passed to this API, it can lead to arbitrary command execution.</p>
+<br/>
+<p>
+    <b>Vulnerable Code:</b><br/>
+<pre>import java.lang.Runtime;
+
+Runtime r = Runtime.getRuntime();
+r.exec("/bin/sh -c some_tool" + input);</pre>
+</p>
+<p>
+<b>References</b><br/>
+<a href="https://www.owasp.org/index.php/Command_Injection">OWASP: Command Injection</a><br/>
+<a href="https://www.owasp.org/index.php/Top_10_2013-A1-Injection">OWASP: Top 10 2013-A1-Injection</a><br/>
+<a href="https://cwe.mitre.org/data/definitions/78.html">CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')</a>
+</p>
+
+        ]]></Details>
+  </BugPattern>
+  <BugPattern type="XXE_XMLSTREAMREADER" abbrev="SECXXESTR" category="SECURITY" cweid="611">
+    <ShortDescription>XML parsing vulnerable to XXE (XMLStreamReader)</ShortDescription>
+    <Details><![CDATA[
+            
+<!--XXE_GENERIC_START-->
+<h3>Attack</h3>
+<p>XML External Entity (XXE) attacks can occur when an XML parser supports XML entities while processing XML received
+from an untrusted source.</p>
+<p><b>Risk 1: Expose local file content (XXE: <u>X</u>ML E<u>x</u>ternal <u>E</u>ntity)</b></p>
+<p>
+<pre>
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot;?&gt;
+&lt;!DOCTYPE foo [
+   &lt;!ENTITY xxe SYSTEM &quot;file:///etc/passwd&quot; &gt; ]&gt;
+&lt;foo&gt;&amp;xxe;&lt;/foo&gt;</pre>
+</p>
+<b>Risk 2: Denial of service (XEE: <u>X</u>ML <u>E</u>ntity <u>E</u>xpansion)</b>
+<p>
+<pre>
+&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;!DOCTYPE lolz [
+ &lt;!ENTITY lol &quot;lol&quot;&gt;
+ &lt;!ELEMENT lolz (#PCDATA)&gt;
+ &lt;!ENTITY lol1 &quot;&amp;lol;&amp;lol;&amp;lol;&amp;lol;&amp;lol;&amp;lol;&amp;lol;&amp;lol;&amp;lol;&amp;lol;&quot;&gt;
+ &lt;!ENTITY lol2 &quot;&amp;lol1;&amp;lol1;&amp;lol1;&amp;lol1;&amp;lol1;&amp;lol1;&amp;lol1;&amp;lol1;&amp;lol1;&amp;lol1;&quot;&gt;
+ &lt;!ENTITY lol3 &quot;&amp;lol2;&amp;lol2;&amp;lol2;&amp;lol2;&amp;lol2;&amp;lol2;&amp;lol2;&amp;lol2;&amp;lol2;&amp;lol2;&quot;&gt;
+[...]
+ &lt;!ENTITY lol9 &quot;&amp;lol8;&amp;lol8;&amp;lol8;&amp;lol8;&amp;lol8;&amp;lol8;&amp;lol8;&amp;lol8;&amp;lol8;&amp;lol8;&quot;&gt;
+]&gt;
+&lt;lolz&gt;&amp;lol9;&lt;/lolz&gt;</pre>
+</p>
+
+<h3>Solution</h3>
+<p>
+In order to avoid exposing dangerous feature of the XML parser, you can do the following change to the code.
+</p>
+<!--XXE_GENERIC_END-->
+
+<p><b>Vulnerable Code:</b></p>
+<p>
+<pre>public void parseXML(InputStream input) throws XMLStreamException {
+
+    XMLInputFactory factory = XMLInputFactory.newFactory();
+    XMLStreamReader reader = factory.createXMLStreamReader(input);
+    [...]
+}</pre>
+</p>
+<br/>
+<p>
+The following snippets show two available solutions. You can set one property or both.
+</p>
+
+<p><b>Solution disabling External Entities:</b></p>
+<p>
+<pre>public void parseXML(InputStream input) throws XMLStreamException {
+
+    XMLInputFactory factory = XMLInputFactory.newFactory();
+    factory.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
+    XMLStreamReader reader = factory.createXMLStreamReader(input);
+    [...]
+}</pre>
+</p>
+
+<p><b>Solution disabling DTD:</b></p>
+<p>
+<pre>public void parseXML(InputStream input) throws XMLStreamException {
+
+    XMLInputFactory factory = XMLInputFactory.newFactory();
+    factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
+    XMLStreamReader reader = factory.createXMLStreamReader(input);
+    [...]
+}</pre>
+</p>
+<br/>
+<p>
+<b>References</b><br/>
+<!--XXE_GENERIC_START-->
+<a href="https://cwe.mitre.org/data/definitions/611.html">CWE-611: Improper Restriction of XML External Entity Reference ('XXE')</a><br/>
+<a href="https://www.securecoding.cert.org/confluence/pages/viewpage.action?pageId=61702260">CERT: IDS10-J. Prevent XML external entity attacks</a><br/>
+<a href="https://www.owasp.org/index.php/XML_External_Entity_%28XXE%29_Processing">OWASP.org: XML External Entity (XXE) Processing</a><br/>
+<a href="https://www.ws-attacks.org/index.php/XML_Entity_Expansion">WS-Attacks.org: XML Entity Expansion</a><br/>
+<a href="https://www.ws-attacks.org/index.php/XML_External_Entity_DOS">WS-Attacks.org: XML External Entity DOS</a><br/>
+<a href="https://www.ws-attacks.org/index.php/XML_Entity_Reference_Attack">WS-Attacks.org: XML Entity Reference Attack</a><br/>
+<a href="https://blog.h3xstream.com/2014/06/identifying-xml-external-entity.html">Identifying XML External Entity vulnerability (XXE)</a><br/>
+<!--XXE_GENERIC_END-->
+<a href="https://openjdk.java.net/jeps/185">JEP 185: Restrict Fetching of External XML Resources</a>
+</p>
+
+        ]]></Details>
+  </BugPattern>
+  <BugPattern type="DESERIALIZATION_GADGET" abbrev="SECDESGAD" category="SECURITY" cweid="502">
+    <ShortDescription>This class could be used as deserialization gadget</ShortDescription>
+    <Details><![CDATA[
+            
+<p>
+Deserialization gadget are class that could be used by an attacker to take advantage of a remote API using Native Serialization.
+This class is either adding custom behavior to deserialization with the <code>readObject</code> method (Serializable) or can be called
+ from a serialized object (InvocationHandler).
+</p>
+<p>
+This detector is intended to be used mostly by researcher. The real issue is using deserialization for remote operation.
+Removing gadget is a hardening practice to reduce the risk of being exploited.
+</p>
+<p>
+<b>References</b><br/>
+<a href="https://cwe.mitre.org/data/definitions/502.html">CWE-502: Deserialization of Untrusted Data</a><br/>
+<a href="https://www.owasp.org/index.php/Deserialization_of_untrusted_data">Deserialization of untrusted data</a><br/>
+<a href="https://www.oracle.com/technetwork/java/seccodeguide-139067.html#8">Serialization and Deserialization </a><br/>
+<a href="https://github.com/frohoff/ysoserial">A tool for generating payloads that exploit unsafe Java object deserialization</a><br/>
+[1] <a href="https://gist.github.com/coekie/a27cc406fc9f3dc7a70d">Example of Denial of Service using the class <code>java.util.HashSet</code></a><br/>
+[2] <a href="https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2015-2590">OpenJDK: Deserialization issue in ObjectInputStream.readSerialData() (CVE-2015-2590)</a><br/>
+[3] <a href="https://www.rapid7.com/db/modules/exploit/multi/browser/java_calendar_deserialize">Rapid7: Sun Java Calendar Deserialization Privilege Escalation (CVE-2008-5353)</a>
+</p>
+
+        ]]></Details>
+  </BugPattern>
+  <BugPattern type="OBJECT_DESERIALIZATION" abbrev="SECOBDES" category="SECURITY" cweid="502">
+    <ShortDescription>Object deserialization is used in {1}</ShortDescription>
+    <Details><![CDATA[
+            
+<p>
+    Object deserialization of untrusted data can lead to remote code execution, if there is a class in classpath that allows
+    the trigger of malicious operation.
+</p>
+<p>
+    Libraries developers tend to fix class that provided potential malicious trigger. There are still classes that are
+    known to trigger Denial of Service<sup>[1]</sup>.
+</p>
+<p>
+    Deserialization is a sensible operation that has a great history of vulnerabilities. The web application might
+    become vulnerable as soon as a new vulnerability is found in the Java Virtual Machine<sup>[2] [3]</sup>.
+</p>
+
+<p>
+<b>Code at risk:</b><br/>
+<pre>
+public UserData deserializeObject(InputStream receivedFile) throws IOException, ClassNotFoundException {
+
+    try (ObjectInputStream in = new ObjectInputStream(receivedFile)) {
+        return (UserData) in.readObject();
+    }
+}
+</pre>
+</p>
+
+<p>
+<b>Solutions:</b><br/>
+<p>
+Avoid deserializing object provided by remote users.
+</p>
+<br/>
+<p>
+<b>References</b><br/>
+<a href="https://cwe.mitre.org/data/definitions/502.html">CWE-502: Deserialization of Untrusted Data</a><br/>
+<a href="https://www.owasp.org/index.php/Deserialization_of_untrusted_data">Deserialization of untrusted data</a><br/>
+<a href="https://www.oracle.com/technetwork/java/seccodeguide-139067.html#8">Serialization and Deserialization </a><br/>
+<a href="https://github.com/frohoff/ysoserial">A tool for generating payloads that exploit unsafe Java object deserialization</a><br/>
+[1] <a href="https://gist.github.com/coekie/a27cc406fc9f3dc7a70d">Example of Denial of Service using the class <code>java.util.HashSet</code></a><br/>
+[2] <a href="https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2015-2590">OpenJDK: Deserialization issue in ObjectInputStream.readSerialData() (CVE-2015-2590)</a><br/>
+[3] <a href="https://www.rapid7.com/db/modules/exploit/multi/browser/java_calendar_deserialize">Rapid7: Sun Java Calendar Deserialization Privilege Escalation (CVE-2008-5353)</a>
+</p>
+
+        ]]></Details>
+  </BugPattern>
+  <BugPattern type="SPRING_CSRF_UNRESTRICTED_REQUEST_MAPPING" abbrev="SECSPRCSRFURM" category="SECURITY" cweid="352">
+    <ShortDescription>Spring CSRF unrestricted RequestMapping</ShortDescription>
+    <Details><![CDATA[
+            
+<p>Methods annotated with <code>RequestMapping</code> are by default mapped to all the HTTP request methods.
+However, Spring Security's CSRF protection is not enabled by default
+for the HTTP request methods <code>GET</code>, <code>HEAD</code>, <code>TRACE</code>, and <code>OPTIONS</code>
+(as this could cause the tokens to be leaked).
+Therefore, state-changing methods annotated with <code>RequestMapping</code> and not narrowing the mapping
+to the HTTP request methods <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, or <code>PATCH</code>
+are vulnerable to CSRF attacks.</p>
+<p>
+    <b>Vulnerable Code:</b><br/>
+<pre>@Controller
+public class UnsafeController {
+
+    @RequestMapping("/path")
+    public void writeData() {
+        // State-changing operations performed within this method.
+    }
+}</pre>
+</p>
+<p>
+    <b>Solution (Spring Framework 4.3 and later):</b><br/>
+<pre>@Controller
+public class SafeController {
+
+    /**
+     * For methods without side-effects use @GetMapping.
+     */
+    @GetMapping("/path")
+    public String readData() {
+        // No state-changing operations performed within this method.
+        return "";
+    }
+
+    /**
+     * For state-changing methods use either @PostMapping, @PutMapping, @DeleteMapping, or @PatchMapping.
+     */
+    @PostMapping("/path")
+    public void writeData() {
+        // State-changing operations performed within this method.
+    }
+}</pre>
+</p>
+<p>
+    <b>Solution (Before Spring Framework 4.3):</b><br/>
+<pre>@Controller
+public class SafeController {
+
+    /**
+     * For methods without side-effects use either
+     * RequestMethod.GET, RequestMethod.HEAD, RequestMethod.TRACE, or RequestMethod.OPTIONS.
+     */
+    @RequestMapping(value = "/path", method = RequestMethod.GET)
+    public String readData() {
+        // No state-changing operations performed within this method.
+        return "";
+    }
+
+    /**
+     * For state-changing methods use either
+     * RequestMethod.POST, RequestMethod.PUT, RequestMethod.DELETE, or RequestMethod.PATCH.
+     */
+    @RequestMapping(value = "/path", method = RequestMethod.POST)
+    public void writeData() {
+        // State-changing operations performed within this method.
+    }
+}</pre>
+</p>
+<p>
+<b>References</b><br/>
+<a href="https://docs.spring.io/spring-security/site/docs/current/reference/html/csrf.html#csrf-use-proper-verbs">Spring Security Official Documentation: Use proper HTTP verbs (CSRF protection)</a><br/>
+<a href="https://www.owasp.org/index.php/Cross-Site_Request_Forgery_%28CSRF%29">OWASP: Cross-Site Request Forgery</a><br/>
+<a href="https://www.owasp.org/index.php/Cross-Site_Request_Forgery_%28CSRF%29_Prevention_Cheat_Sheet">OWASP: CSRF Prevention Cheat Sheet</a><br/>
+<a href="https://cwe.mitre.org/data/definitions/352.html">CWE-352: Cross-Site Request Forgery (CSRF)</a>
+</p>
+
+        ]]></Details>
+  </BugPattern>
+  <BugCode abbrev="SECOBDES">
+    <Description>Object deserialization is used</Description>
+  </BugCode>
+  <BugCode abbrev="SECSC">
+    <Description>Spring Endpoint</Description>
+  </BugCode>
+  <BugCode abbrev="SECCI">
+    <Description>Command Injection</Description>
+  </BugCode>
+  <BugCode abbrev="SECCRLFLOG">
+    <Description>CRLF Injection for logs</Description>
+  </BugCode>
+  <BugCode abbrev="SECDESGAD">
+    <Description>Deserialization gadget</Description>
+  </BugCode>
+  <BugCode abbrev="SECXXESTR">
+    <Description>XXE Vulnerability using XMLStreamReader</Description>
+  </BugCode>
+  <BugCode abbrev="SECPTI">
+    <Description>Potential Path Traversal (file read)</Description>
+  </BugCode>
+  <BugCode abbrev="SECSPRCSRFURM">
+    <Description>Spring CSRF Unrestricted RequestMapping</Description>
+  </BugCode>
+  <Errors errors="0" missingClasses="22">
+    <MissingClass>accept</MissingClass>
+    <MissingClass>apply</MissingClass>
+    <MissingClass>com.fasterxml.jackson.databind.ObjectMapper</MissingClass>
+    <MissingClass>com.thoughtworks.xstream.XStream</MissingClass>
+    <MissingClass>jakarta.xml.bind.JAXBContext</MissingClass>
+    <MissingClass>jakarta.xml.bind.JAXBException</MissingClass>
+    <MissingClass>jakarta.xml.bind.Unmarshaller</MissingClass>
+    <MissingClass>makeConcatWithConstants</MissingClass>
+    <MissingClass>org.apache.commons.exec.OS</MissingClass>
+    <MissingClass>org.apache.commons.lang3.RandomStringUtils</MissingClass>
+    <MissingClass>org.apache.commons.lang3.StringUtils</MissingClass>
+    <MissingClass>org.apache.commons.lang3.exception.ExceptionUtils</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.assignments.AssignmentEndpoint</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.assignments.AttackResult</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.assignments.AttackResultBuilder</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.lessons.Category</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.lessons.Initializable</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.lessons.Lesson</MissingClass>
+    <MissingClass>org.owasp.webgoat.container.users.WebGoatUser</MissingClass>
+    <MissingClass>org.slf4j.Logger</MissingClass>
+    <MissingClass>org.slf4j.LoggerFactory</MissingClass>
+    <MissingClass>org.springframework.http.MediaType</MissingClass>
+  </Errors>
+  <FindBugsSummary timestamp="Sun, 29 Nov 2026 11:44:26 +0200" total_classes="18" referenced_classes="131" total_bugs="22" total_size="405" num_packages="4" java_version="23.0.2" vm_version="23.0.2+7-58" cpu_seconds="9.31" clock_seconds="2.00" peak_mbytes="206.90" alloc_mbytes="1024.00" gc_seconds="0.02" priority_3="13" priority_2="6" priority_1="3">
+    <FileStats path="org/dummy/insecure/framework/VulnerableTaskHolder.java" bugCount="6" size="37" bugHash="202db81e5ef3a6f6fa4310b45bc85715"/>
+    <FileStats path="org/owasp/webgoat/lessons/deserialization/InsecureDeserialization.java" bugCount="0" size="7"/>
+    <FileStats path="org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java" bugCount="2" size="27" bugHash="5312c6ac5af84d62acb5b438d8a0491d"/>
+    <FileStats path="org/owasp/webgoat/lessons/deserialization/SerializationHelper.java" bugCount="1" size="32" bugHash="c7a19a013a05729c9eda6fd718a98507"/>
+    <FileStats path="org/owasp/webgoat/lessons/vulnerablecomponents/Contact.java" bugCount="0" size="9"/>
+    <FileStats path="org/owasp/webgoat/lessons/vulnerablecomponents/ContactImpl.java" bugCount="0" size="23"/>
+    <FileStats path="org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponents.java" bugCount="0" size="7"/>
+    <FileStats path="org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponentsLesson.java" bugCount="1" size="28" bugHash="e8ec0c7d87e7ac43ccc9325656f14d05"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java" bugCount="3" size="41" bugHash="2c3f7e2a2883f87b84a205d16234a9a3"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/Comment.java" bugCount="0" size="20"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/CommentsCache.java" bugCount="1" size="55" bugHash="8d48834bd9841df5d676f7219f771474"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/CommentsEndpoint.java" bugCount="1" size="6" bugHash="6b18e92b57fd99d49ced3162af46eda5"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/ContentTypeAssignment.java" bugCount="1" size="40" bugHash="ea9cfc6c0289892248bf7c55433d19f5"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/Ping.java" bugCount="3" size="18" bugHash="2d01535b08338cd1d609cfef0488ee4a"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/SimpleXXE.java" bugCount="3" size="31" bugHash="3d856aa17ff8d0713cd6a2f334454641"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/User.java" bugCount="0" size="17"/>
+    <FileStats path="org/owasp/webgoat/lessons/xxe/XXE.java" bugCount="0" size="7"/>
+    <PackageStats package="org.dummy.insecure.framework" total_bugs="6" total_types="1" total_size="37" priority_3="4" priority_2="2">
+      <ClassStats class="org.dummy.insecure.framework.VulnerableTaskHolder" sourceFile="VulnerableTaskHolder.java" interface="false" size="37" bugs="6" priority_3="4" priority_2="2"/>
+    </PackageStats>
+    <PackageStats package="org.owasp.webgoat.lessons.deserialization" total_bugs="3" total_types="3" total_size="66" priority_3="1" priority_1="2">
+      <ClassStats class="org.owasp.webgoat.lessons.deserialization.InsecureDeserialization" sourceFile="InsecureDeserialization.java" interface="false" size="7" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.deserialization.InsecureDeserializationTask" sourceFile="InsecureDeserializationTask.java" interface="false" size="27" bugs="2" priority_3="1" priority_1="1"/>
+      <ClassStats class="org.owasp.webgoat.lessons.deserialization.SerializationHelper" sourceFile="SerializationHelper.java" interface="false" size="32" bugs="1" priority_1="1"/>
+    </PackageStats>
+    <PackageStats package="org.owasp.webgoat.lessons.vulnerablecomponents" total_bugs="1" total_types="4" total_size="67" priority_3="1">
+      <ClassStats class="org.owasp.webgoat.lessons.vulnerablecomponents.Contact" sourceFile="Contact.java" interface="true" size="9" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.vulnerablecomponents.ContactImpl" sourceFile="ContactImpl.java" interface="false" size="23" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponents" sourceFile="VulnerableComponents.java" interface="false" size="7" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.vulnerablecomponents.VulnerableComponentsLesson" sourceFile="VulnerableComponentsLesson.java" interface="false" size="28" bugs="1" priority_3="1"/>
+    </PackageStats>
+    <PackageStats package="org.owasp.webgoat.lessons.xxe" total_bugs="12" total_types="10" total_size="235" priority_3="7" priority_2="4" priority_1="1">
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.BlindSendFileAssignment" sourceFile="BlindSendFileAssignment.java" interface="false" size="41" bugs="3" priority_3="2" priority_2="1"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.Comment" sourceFile="Comment.java" interface="false" size="20" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.CommentsCache" sourceFile="CommentsCache.java" interface="false" size="49" bugs="1" priority_2="1"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.CommentsCache$Comments" sourceFile="CommentsCache.java" interface="false" size="6" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.CommentsEndpoint" sourceFile="CommentsEndpoint.java" interface="false" size="6" bugs="1" priority_3="1"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.ContentTypeAssignment" sourceFile="ContentTypeAssignment.java" interface="false" size="40" bugs="1" priority_3="1"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.Ping" sourceFile="Ping.java" interface="false" size="18" bugs="3" priority_3="1" priority_2="2"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.SimpleXXE" sourceFile="SimpleXXE.java" interface="false" size="31" bugs="3" priority_3="2" priority_1="1"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.User" sourceFile="User.java" interface="false" size="17" bugs="0"/>
+      <ClassStats class="org.owasp.webgoat.lessons.xxe.XXE" sourceFile="XXE.java" interface="false" size="7" bugs="0"/>
+    </PackageStats>
+    <FindBugsProfile>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="246" invocations="992" avgMicrosecondsPerInvocation="248" maxMicrosecondsPerInvocation="19529" standardDeviationMicrosecondsPerInvocation="778"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="151" invocations="998" avgMicrosecondsPerInvocation="152" maxMicrosecondsPerInvocation="1933" standardDeviationMicrosecondsPerInvocation="107"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="90" invocations="131" avgMicrosecondsPerInvocation="689" maxMicrosecondsPerInvocation="6213" standardDeviationMicrosecondsPerInvocation="1152"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="67" invocations="131" avgMicrosecondsPerInvocation="519" maxMicrosecondsPerInvocation="3937" standardDeviationMicrosecondsPerInvocation="791"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="58" invocations="428" avgMicrosecondsPerInvocation="135" maxMicrosecondsPerInvocation="2086" standardDeviationMicrosecondsPerInvocation="217"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="45" invocations="235" avgMicrosecondsPerInvocation="194" maxMicrosecondsPerInvocation="11720" standardDeviationMicrosecondsPerInvocation="855"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.taintanalysis.TaintDataflowEngine" totalMilliseconds="40" invocations="80" avgMicrosecondsPerInvocation="509" maxMicrosecondsPerInvocation="16836" standardDeviationMicrosecondsPerInvocation="1931"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="35" invocations="131" avgMicrosecondsPerInvocation="271" maxMicrosecondsPerInvocation="6901" standardDeviationMicrosecondsPerInvocation="670"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="33" invocations="85" avgMicrosecondsPerInvocation="392" maxMicrosecondsPerInvocation="7718" standardDeviationMicrosecondsPerInvocation="1034"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="30" invocations="85" avgMicrosecondsPerInvocation="362" maxMicrosecondsPerInvocation="10125" standardDeviationMicrosecondsPerInvocation="1207"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="27" invocations="88" avgMicrosecondsPerInvocation="315" maxMicrosecondsPerInvocation="16966" standardDeviationMicrosecondsPerInvocation="1817"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="26" invocations="131" avgMicrosecondsPerInvocation="202" maxMicrosecondsPerInvocation="3077" standardDeviationMicrosecondsPerInvocation="445"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="26" invocations="80" avgMicrosecondsPerInvocation="330" maxMicrosecondsPerInvocation="6684" standardDeviationMicrosecondsPerInvocation="941"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="24" invocations="88" avgMicrosecondsPerInvocation="274" maxMicrosecondsPerInvocation="8716" standardDeviationMicrosecondsPerInvocation="956"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="22" invocations="131" avgMicrosecondsPerInvocation="170" maxMicrosecondsPerInvocation="1647" standardDeviationMicrosecondsPerInvocation="292"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.DefaultEncodingDetector" totalMilliseconds="22" invocations="18" avgMicrosecondsPerInvocation="1239" maxMicrosecondsPerInvocation="19056" standardDeviationMicrosecondsPerInvocation="4334"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="22" invocations="904" avgMicrosecondsPerInvocation="24" maxMicrosecondsPerInvocation="647" standardDeviationMicrosecondsPerInvocation="51"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="20" invocations="80" avgMicrosecondsPerInvocation="257" maxMicrosecondsPerInvocation="5346" standardDeviationMicrosecondsPerInvocation="781"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="20" invocations="131" avgMicrosecondsPerInvocation="156" maxMicrosecondsPerInvocation="5299" standardDeviationMicrosecondsPerInvocation="503"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="17" invocations="80" avgMicrosecondsPerInvocation="218" maxMicrosecondsPerInvocation="2786" standardDeviationMicrosecondsPerInvocation="451"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="17" invocations="131" avgMicrosecondsPerInvocation="131" maxMicrosecondsPerInvocation="984" standardDeviationMicrosecondsPerInvocation="192"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="16" invocations="18" avgMicrosecondsPerInvocation="897" maxMicrosecondsPerInvocation="4518" standardDeviationMicrosecondsPerInvocation="1365"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ExplicitSerialization" totalMilliseconds="15" invocations="131" avgMicrosecondsPerInvocation="116" maxMicrosecondsPerInvocation="7345" standardDeviationMicrosecondsPerInvocation="716"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="15" invocations="131" avgMicrosecondsPerInvocation="114" maxMicrosecondsPerInvocation="3401" standardDeviationMicrosecondsPerInvocation="334"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueRangeAnalysisFactory" totalMilliseconds="14" invocations="88" avgMicrosecondsPerInvocation="168" maxMicrosecondsPerInvocation="7200" standardDeviationMicrosecondsPerInvocation="908"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="13" invocations="131" avgMicrosecondsPerInvocation="102" maxMicrosecondsPerInvocation="1078" standardDeviationMicrosecondsPerInvocation="187"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="11" invocations="52" avgMicrosecondsPerInvocation="222" maxMicrosecondsPerInvocation="2454" standardDeviationMicrosecondsPerInvocation="389"/>
+    </FindBugsProfile>
+  </FindBugsSummary>
+  <ClassFeatures></ClassFeatures>
+  <History></History>
+</BugCollection>
